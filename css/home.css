@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Page d'accueil complète (Phase 2) — Gala de Confraternité des STIM
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Chargeur bref (<= 1,2 s, jamais bloquant, ignoré au rechargement)
-   -------------------------------------------------------------------------- */
-
 @keyframes loader-progress {
   from {
     transform: scaleX(0);
@@ -66,10 +58,6 @@
   animation: loader-progress 1.1s var(--courbe) forwards;
 }
 
-/* --------------------------------------------------------------------------
-   2. Bandeau défilant (40 px de haut, lettres or, losanges, pause au survol)
-   -------------------------------------------------------------------------- */
-
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -121,10 +109,6 @@
   flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   3. Héros (premier écran)
-   -------------------------------------------------------------------------- */
-
 .hero {
   position: relative;
   padding-block: var(--espace-6) var(--espace-8);
@@ -138,7 +122,6 @@
   }
 }
 
-/* Calque bordeaux dégradé pour garantir la lisibilité immédiate du titre */
 .hero::after {
   content: '';
   position: absolute;
@@ -163,11 +146,32 @@
   }
 }
 
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .hero__kicker {
   margin-bottom: var(--espace-2);
   font-size: var(--texte-sm);
   font-weight: 600;
   color: var(--beige);
+  animation: hero-enter 340ms var(--courbe) both;
 }
 
 .hero__title {
@@ -177,6 +181,7 @@
   line-height: 1.02;
   letter-spacing: -0.025em;
   color: var(--blanc);
+  animation: hero-enter 380ms var(--courbe) 60ms both;
 }
 
 .hero__title-middle {
@@ -190,6 +195,7 @@
   margin-bottom: var(--espace-5);
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   color: var(--blanc);
+  animation: hero-enter 380ms var(--courbe) 120ms both;
 }
 
 .hero__meta-row {
@@ -212,7 +218,6 @@
   color: var(--or-clair);
 }
 
-/* Compte à rebours */
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -277,6 +282,7 @@
   background: radial-gradient(circle at 50% 42%, rgba(245, 166, 35, 0.24) 0%, var(--brun) 72%);
   padding: var(--espace-4) var(--espace-4) 0;
   overflow: hidden;
+  animation: hero-enter 400ms var(--courbe) 140ms both, gentle-float 6.5s ease-in-out 500ms infinite;
 }
 
 .hero__portrait {
@@ -285,10 +291,6 @@
   object-fit: contain;
   margin-inline: auto;
 }
-
-/* --------------------------------------------------------------------------
-   4. Barre d'ancres numérotées interne à l'accueil
-   -------------------------------------------------------------------------- */
 
 .anchor-rail {
   background-color: var(--brun);
@@ -330,10 +332,6 @@
   color: var(--or);
   font-weight: 700;
 }
-
-/* --------------------------------------------------------------------------
-   5. Manifeste dépliable et logos organisateurs
-   -------------------------------------------------------------------------- */
 
 .manifesto-box {
   padding: var(--espace-6);
@@ -385,10 +383,6 @@
   color: var(--or);
 }
 
-/* --------------------------------------------------------------------------
-   6. Programme et invités en révélation progressive
-   -------------------------------------------------------------------------- */
-
 .reveal-card {
   text-align: left;
   width: 100%;
@@ -425,10 +419,6 @@
 #reveal-dialog-status {
   margin-bottom: var(--espace-2);
 }
-
-/* --------------------------------------------------------------------------
-   7. Aperçu J'y serai et Dress code
-   -------------------------------------------------------------------------- */
 
 .split-feature {
   display: grid;
@@ -500,10 +490,6 @@
   font-size: var(--texte-sm);
   color: var(--beige);
 }
-
-/* --------------------------------------------------------------------------
-   8. Comité et Sponsors (FEUA en vedette + bandeau + appel partenaires)
-   -------------------------------------------------------------------------- */
 
 .poles-list {
   display: flex;
@@ -593,13 +579,16 @@
   object-fit: contain;
 }
 
-/* --------------------------------------------------------------------------
-   9. Accessibilité : réduction du mouvement
-   -------------------------------------------------------------------------- */
-
 @media (prefers-reduced-motion: reduce) {
   .page-loader {
     display: none;
+  }
+
+  .hero__kicker,
+  .hero__title,
+  .hero__signature,
+  .hero__visual-frame {
+    animation: none;
   }
 
   .marquee-bar__track,

@@ -1,5 +1,5 @@
 /**
- * Page Billetterie (Phase 4) :
+ * Page Billetterie :
  * - Trois grands tickets à encoches et perforation
  * - Fenêtre « Prends tes pass » (compteurs 0..10, total en direct, Mobile Money, repli WhatsApp)
  * - Parcours d'achat en trois étapes (+ formulaire complémentaire pass groupe)
@@ -73,10 +73,6 @@ function applyUrlPreset() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   1. Trois grands tickets
-   -------------------------------------------------------------------------- */
-
 function renderTicketCards() {
   const grid = document.getElementById('billetterie-tickets-grid');
   if (!grid) return;
@@ -108,10 +104,6 @@ function renderTicketCards() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   2. Fenêtre « Prends tes pass »
-   -------------------------------------------------------------------------- */
-
 function setupQuickPassDialog() {
   const backdrop = document.getElementById('quick-pass-backdrop');
   const openBtn = document.getElementById('open-quick-pass-btn');
@@ -133,10 +125,6 @@ function setupQuickPassDialog() {
     });
   }
 }
-
-/* --------------------------------------------------------------------------
-   3. Compteurs partagés (fenêtre « Prends tes pass » + Étape 1)
-   -------------------------------------------------------------------------- */
 
 function renderCounters() {
   const passes = STATE.content?.billetterie?.passes || [];
@@ -198,7 +186,6 @@ function renderCounters() {
     quickWaBtn.classList.toggle('is-disabled', summary.totalCount === 0);
   }
 
-  // Affichage conditionnel du sous-formulaire pass groupe
   const groupBox = document.getElementById('group-pass-box');
   if (groupBox) {
     groupBox.hidden = STATE.cart.groupe <= 0;
@@ -224,10 +211,6 @@ function handleCounterClick(event) {
     renderCounters();
   }
 }
-
-/* --------------------------------------------------------------------------
-   4. Parcours d'achat en 3 étapes
-   -------------------------------------------------------------------------- */
 
 function setupCheckoutStepper() {
   document.getElementById('quick-pass-list')?.addEventListener('click', handleCounterClick);
@@ -270,10 +253,6 @@ function syncStepUi() {
   });
   if (STATE.step === 3) renderStep3Summary();
 }
-
-/* --------------------------------------------------------------------------
-   5. Étape 2 : Formulaire acheteur + Formulaire complémentaire Pass groupe
-   -------------------------------------------------------------------------- */
 
 function setupStep2Form() {
   const form = document.getElementById('checkout-buyer-form');
@@ -436,7 +415,6 @@ function validateStep2(showErrors = true) {
     setFieldErr(cgvEl, '');
   }
 
-  // Validation pass groupe si sélectionné
   if (STATE.cart.groupe > 0) {
     const resp = respEl?.value.trim() || '';
     if (!resp) {
@@ -472,10 +450,6 @@ function validateStep2(showErrors = true) {
 
   return valid;
 }
-
-/* --------------------------------------------------------------------------
-   6. Étape 3 : Paiement via config.js et repli WhatsApp
-   -------------------------------------------------------------------------- */
 
 function renderStep3Summary() {
   const box = document.getElementById('step3-summary');
@@ -636,10 +610,6 @@ function setupStep3Payment() {
     });
   }
 }
-
-/* --------------------------------------------------------------------------
-   7. Vérification d'un ticket
-   -------------------------------------------------------------------------- */
 
 function setupTicketVerifier() {
   const form = document.getElementById('ticket-verifier-form');

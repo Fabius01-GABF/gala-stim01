@@ -1,5 +1,5 @@
 /**
- * Page Merci (Phase 4) : affichage de la commande et du ou des tickets numériques
+ * Page Merci : affichage de la commande et du ou des tickets numériques
  * avec numéro unique et QR code généré localement.
  */
 

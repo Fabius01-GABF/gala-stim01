@@ -443,12 +443,12 @@
         "lienStatut": "a_venir"
       },
       {
-        "id": "quatrieme-etablissement",
-        "sigle": "INSPEI (à confirmer)",
-        "nomComplet": "Quatrième établissement — Institut National Supérieur des Classes Préparatoires aux Études d’Ingénieur (à confirmer par le comité)",
-        "statut": "a_venir",
+        "id": "inspei",
+        "sigle": "INSPEI",
+        "nomComplet": "Institut National Supérieur des Classes Préparatoires aux Études d’Ingénieur",
+        "statut": "confirme",
         "logo": "assets/logos/logo_inspei.png",
-        "description": "Le logo de l’INSPEI figure sur les visuels officiels transmis. La dénomination officielle et le texte de présentation restent à confirmer par le comité.",
+        "description": "Établissement public dédié aux classes préparatoires scientifiques et aux études d’ingénieur.",
         "lienOfficiel": "",
         "lienStatut": "a_venir"
       }
@@ -570,7 +570,7 @@
     "communiqueTitre": "Communiqué de présentation — Édition 1.0",
     "communiqueParagraphes": [
       "Les Bureaux de Sections Fédérales d’Entités organisent la première édition du Gala de Confraternité des STIM (Sciences, Technologies, Ingénierie et Mathématiques) le samedi 19 décembre 2026 au Bénin.",
-      "Placé sous la signature «\u00A0Devines quoi\u00A0? J’y serai.\u00A0» et un dress code traditionnel, l’événement réunit les étudiants de l’ENSTP, de l’ENSGEP, de l’ENSGMM et d’un quatrième établissement en cours de confirmation autour d’une soirée de rencontre, de culture et de réseau.",
+      "Placé sous la signature «\u00A0Devines quoi\u00A0? J’y serai.\u00A0» et un dress code traditionnel, l’événement réunit les étudiants de l’ENSTP, de l’ENSGEP, de l’ENSGMM et de l’INSPEI autour d’une soirée de rencontre, de culture et de réseau.",
       "La billetterie propose trois formules : Pass simple à 6 000 F CFA, Pass binôme à 10 000 F CFA et Pass groupe à 55 000 F CFA. La FEUA (Fédération des Étudiants de l’Université d’Abomey) est le premier sponsor confirmé de cette édition."
     ],
     "biographiesStatut": "a_venir",
@@ -751,7 +751,7 @@
   },
   "guideComposants": {
     "titre": "Guide des composants et fondations",
-    "sousTitre": "Référentiel visuel et technique de la phase 1\u00A0: palette, typographie, grilles, boutons, étiquettes, cartes, tickets, badge de date, accordéon, dialogue et formulaires.",
+    "sousTitre": "Référentiel visuel et technique du site\u00A0: palette, typographie, grilles, boutons, étiquettes, cartes, tickets, badge de date, accordéon, dialogue et formulaires.",
     "couleurs": [
       { "nom": "Bordeaux profond", "variable": "--bordeaux", "hex": "#1E0804", "usage": "Fond principal, pied de page, texte sur or" },
       { "nom": "Brun sombre", "variable": "--brun", "hex": "#2C120B", "usage": "Sections alternées, cartes, panneaux" },
@@ -772,8 +772,8 @@
       "actionFermer": "Fermer"
     },
     "demoFormulaire": {
-      "titre": "Formulaire de pré-alerte (démonstration phase 1)",
-      "description": "Validation en français, gestion du champ piège anti-spam et retour d’état sans appel serveur tant que config.js reste en mode simulation.",
+      "titre": "Formulaire de pré-alerte",
+      "description": "Validation en français, gestion du champ piège anti-spam et retour d’état sans appel serveur en mode simulation.",
       "bouton": "M’inscrire aux alertes"
     }
   },

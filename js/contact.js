@@ -1,5 +1,5 @@
 /**
- * Page Contact et formulaires (Phase 4) :
+ * Page Contact et formulaires :
  * Initialise les formulaires de contact, d'alertes et de partenariat avec validation
  * en français, champ piège anti-spam et branchement via config.js.
  */

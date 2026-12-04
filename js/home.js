@@ -1,5 +1,5 @@
 /**
- * Page d'accueil complète (Phase 2) — Gala de Confraternité des STIM · Édition 1.0.
+ * Page d'accueil complète — Gala de Confraternité des STIM · Édition 1.0.
  * Alimentée intégralement depuis content.json et config.js.
  */
 
@@ -57,10 +57,6 @@ async function initHomePage() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Chargeur bref (<= 1,2 s, ignoré au rechargement et en mouvement réduit)
-   -------------------------------------------------------------------------- */
-
 function setupBriefLoader(loaderEl) {
   if (!loaderEl) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,10 +87,6 @@ function dismissLoader(loaderEl) {
   }, 320);
 }
 
-/* --------------------------------------------------------------------------
-   Bandeau défilant
-   -------------------------------------------------------------------------- */
-
 function renderMarquee(content) {
   const track = document.getElementById('marquee-track');
   if (!track) return;
@@ -106,10 +98,6 @@ function renderMarquee(content) {
   // Deux répétitions complètes (4 items x 2) pour défilement continu sans couture
   track.innerHTML = chunk.repeat(6);
 }
-
-/* --------------------------------------------------------------------------
-   Héros et compte à rebours
-   -------------------------------------------------------------------------- */
 
 function renderHero(content) {
   const h = content?.heros || {};
@@ -176,10 +164,6 @@ function initCountdown(content) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Bandeau des informations clés
-   -------------------------------------------------------------------------- */
-
 function renderInfosCles(content) {
   const grid = document.getElementById('home-infos-cles');
   if (!grid) return;
@@ -206,10 +190,6 @@ function renderInfosCles(content) {
     )
     .join('');
 }
-
-/* --------------------------------------------------------------------------
-   Manifeste dépliable (« En savoir plus »)
-   -------------------------------------------------------------------------- */
 
 function renderManifesto(content) {
   const ap = content?.aPropos || {};
@@ -258,10 +238,6 @@ function renderManifesto(content) {
       .join('');
   }
 }
-
-/* --------------------------------------------------------------------------
-   Programme et invités en révélation progressive + fenêtre de détail
-   -------------------------------------------------------------------------- */
 
 function renderProgressiveProgramme(content) {
   const prog = content?.programme || {};
@@ -314,20 +290,12 @@ function renderProgressiveProgramme(content) {
   });
 }
 
-/* --------------------------------------------------------------------------
-   Aperçu des pass
-   -------------------------------------------------------------------------- */
-
 function renderPassesPreview(content) {
   const grid = document.getElementById('home-passes-grid');
   if (!grid) return;
   const passes = content?.billetterie?.passes || [];
   grid.innerHTML = passes.map((pass) => buildTicketHtml(pass, content)).join('');
 }
-
-/* --------------------------------------------------------------------------
-   Aperçu Dress code
-   -------------------------------------------------------------------------- */
 
 function renderDressCodePreview(content) {
   const listEl = document.getElementById('home-dress-points');
@@ -344,10 +312,6 @@ function renderDressCodePreview(content) {
     )
     .join('');
 }
-
-/* --------------------------------------------------------------------------
-   Aperçu J'y serai
-   -------------------------------------------------------------------------- */
 
 function renderJySeraiPreview(content) {
   const jys = content?.jySerai || {};
@@ -377,10 +341,6 @@ function renderJySeraiPreview(content) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Aperçu Comité
-   -------------------------------------------------------------------------- */
-
 function renderComitePreview(content) {
   const comite = content?.comite || {};
   const polesEl = document.getElementById('home-comite-poles');
@@ -397,10 +357,6 @@ function renderComitePreview(content) {
       .join('');
   }
 }
-
-/* --------------------------------------------------------------------------
-   Aperçu Sponsors (FEUA en vedette + bandeau + appel partenaires)
-   -------------------------------------------------------------------------- */
 
 function renderSponsorsPreview(content) {
   const sponsors = content?.sponsors || {};
@@ -462,20 +418,12 @@ function renderSponsorsPreview(content) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   FAQ courte
-   -------------------------------------------------------------------------- */
-
 function renderFaqShort(content) {
   const slot = document.getElementById('home-faq-accordion');
   if (!slot) return;
   const items = (content?.faq?.items || []).slice(0, 4);
   renderAccordion(slot, items);
 }
-
-/* --------------------------------------------------------------------------
-   Contact et formulaire rapide
-   -------------------------------------------------------------------------- */
 
 function renderContactSection(content) {
   const evtContact = content?.evenement?.contact || {};
@@ -505,10 +453,6 @@ function renderContactSection(content) {
     });
   }
 }
-
-/* --------------------------------------------------------------------------
-   Ton ticket, Du clic au ticket, Vocabulaire, Reste connecté (Phase 5)
-   -------------------------------------------------------------------------- */
 
 function renderTonTicket(content) {
   const grid = document.getElementById('home-ton-ticket-grid');

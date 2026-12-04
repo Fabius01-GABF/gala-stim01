@@ -1,5 +1,5 @@
 /**
- * Générateur d'affiche « J'y serai » — 100 % local dans le navigateur (Phase 3).
+ * Générateur d'affiche « J'y serai » — 100 % local dans le navigateur.
  * Aucune photo n'est envoyée sur un serveur.
  */
 
@@ -93,10 +93,6 @@ function renderTips(content) {
     .join('');
 }
 
-/* --------------------------------------------------------------------------
-   Chargement de l'affiche modèle et précalcul chroma-key + dégradé
-   -------------------------------------------------------------------------- */
-
 function loadPosterTemplate() {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -135,7 +131,6 @@ function buildChromaLayers(tplImg) {
   const imgData = tctx.getImageData(0, 0, size, size);
   const d = imgData.data;
 
-  // 1. Masque de premier plan par dominance du vert dans la zone définie
   for (let y = ZONE.y; y <= ZONE.y + ZONE.h; y += 1) {
     for (let x = ZONE.x; x <= ZONE.x + ZONE.w; x += 1) {
       const idx = (y * size + x) * 4;
@@ -167,7 +162,6 @@ function buildChromaLayers(tplImg) {
   fgCanvas.height = size;
   fgCanvas.getContext('2d').putImageData(imgData, 0, 0);
 
-  // 2. Dégradé d'assombrissement en bas de la zone photo (fidèle à l'affiche)
   const shadeCanvas = document.createElement('canvas');
   shadeCanvas.width = size;
   shadeCanvas.height = size;
@@ -182,10 +176,6 @@ function buildChromaLayers(tplImg) {
   STATE.fgCanvas = fgCanvas;
   STATE.shadeCanvas = shadeCanvas;
 }
-
-/* --------------------------------------------------------------------------
-   Importation locale, validation, orientation EXIF et réduction <= 2000 px
-   -------------------------------------------------------------------------- */
 
 async function handleImageFile(file) {
   clearError();
@@ -352,10 +342,6 @@ function applyExifTransform(ctx, orientation, width, height) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Rendu complet (Carré 1080x1080 + Option Story 1080x1920)
-   -------------------------------------------------------------------------- */
-
 function renderSquarePoster() {
   const canvas = STATE.squareCanvas;
   if (!canvas || !STATE.templateReady) return;
@@ -505,10 +491,6 @@ function renderFrame() {
     ctx.drawImage(STATE.squareCanvas, 0, 0);
   }
 }
-
-/* --------------------------------------------------------------------------
-   Contrôles interactifs (glisser, pincer, molette, curseurs, nom, export)
-   -------------------------------------------------------------------------- */
 
 function bindControls() {
   const fileInput = document.getElementById('gen-file-input');
@@ -746,10 +728,6 @@ function updatePhotoLoadedUi(fileName) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Export PNG sans perte, repli appui long et partage natif
-   -------------------------------------------------------------------------- */
-
 function buildExportFilename() {
   const base = STATE.name
     .trim()
@@ -870,10 +848,6 @@ async function handleNativeShare() {
     showError('Le partage natif n’est pas disponible sur ce navigateur. Télécharge le PNG pour le partager.');
   }
 }
-
-/* --------------------------------------------------------------------------
-   Messages d'état et utilitaires
-   -------------------------------------------------------------------------- */
 
 function showError(msg) {
   const el = document.getElementById('gen-error-box');

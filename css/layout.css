@@ -1,19 +1,8 @@
-/* ==========================================================================
-   Gabarit de page, grilles, en-tête, menu mobile et pied de page
-   Approche mobile d'abord à partir de 360 px jusqu'à 1440 px et plus
-   ========================================================================== */
-
 .container {
   width: 100%;
-  max-width: var(--max);
+  max-width: calc(var(--max) + 7rem);
   margin-inline: auto;
-  padding-inline: var(--espace-4);
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding-inline: var(--espace-6);
-  }
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
 }
 
 .section {
@@ -56,7 +45,6 @@
   color: var(--beige);
 }
 
-/* Système de grille réactive */
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -96,10 +84,6 @@
   }
 }
 
-/* ==========================================================================
-   En-tête fixe
-   ========================================================================== */
-
 .site-header {
   position: fixed;
   top: 0;
@@ -127,7 +111,6 @@
   border-bottom-color: rgba(245, 166, 35, 0.45);
 }
 
-/* Espace compensatoire pour les pages sans héros plein écran */
 .page-offset {
   padding-top: 76px;
 }
@@ -274,10 +257,6 @@
   }
 }
 
-/* ==========================================================================
-   Menu mobile plein écran
-   ========================================================================== */
-
 .mobile-menu {
   position: fixed;
   inset: 0;
@@ -393,10 +372,6 @@
   gap: var(--espace-3);
 }
 
-/* ==========================================================================
-   Fil d'Ariane (pages secondaires)
-   ========================================================================== */
-
 .breadcrumb {
   padding-block: var(--espace-3);
   border-bottom: 1px solid var(--filet);
@@ -435,10 +410,6 @@
   font-weight: 600;
 }
 
-/* ==========================================================================
-   En-tête interne de page (bannière sobre)
-   ========================================================================== */
-
 .page-hero {
   padding-block: var(--espace-8) var(--espace-6);
   border-bottom: 1px solid var(--filet);
@@ -460,10 +431,6 @@
   color: var(--beige);
   margin-bottom: 0;
 }
-
-/* ==========================================================================
-   Pied de page
-   ========================================================================== */
 
 .site-footer {
   margin-top: auto;
@@ -565,6 +532,12 @@
   border: 1px solid var(--filet);
   min-height: 48px;
   text-decoration: none;
+  transition: transform var(--duree-rapide) var(--courbe), border-color var(--duree-rapide) var(--courbe);
+}
+
+.school-logo-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--or);
 }
 
 .school-logo-pill img {

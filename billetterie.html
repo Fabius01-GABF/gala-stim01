@@ -54,7 +54,6 @@
       </div>
     </section>
 
-    <!-- Les trois grands tickets -->
     <section class="section" aria-labelledby="tickets-presentation-titre">
       <div class="container">
         <header class="section-header">
@@ -65,7 +64,6 @@
       </div>
     </section>
 
-    <!-- Parcours d'achat en trois étapes -->
     <section class="section section--alt" id="checkout-flow" aria-labelledby="checkout-titre">
       <div class="container">
         <header class="section-header">
@@ -89,7 +87,6 @@
           </button>
         </nav>
 
-        <!-- Étape 1 -->
         <div class="card step-panel" id="step-panel-1">
           <h3 class="card__title">Étape 1 : Sélectionne tes pass</h3>
           <div class="qty-list" id="step1-qty-list"></div>
@@ -106,7 +103,6 @@
           </div>
         </div>
 
-        <!-- Étape 2 -->
         <div class="card step-panel" id="step-panel-2" hidden>
           <h3 class="card__title">Étape 2 : Informations de l’acheteur</h3>
           <form class="form" id="checkout-buyer-form" novalidate>
@@ -145,7 +141,7 @@
                   <option value="ENSTP">ENSTP</option>
                   <option value="ENSGEP">ENSGEP</option>
                   <option value="ENSGMM">ENSGMM</option>
-                  <option value="INSPEI">INSPEI (à confirmer)</option>
+                  <option value="INSPEI">INSPEI</option>
                   <option value="Ancien / Alumni">Ancien / Alumni</option>
                   <option value="Invité">Invité</option>
                 </select>
@@ -153,7 +149,6 @@
               </div>
             </div>
 
-            <!-- Formulaire complémentaire Pass groupe -->
             <div class="group-box" id="group-pass-box" hidden>
               <h4 class="card__title">Détails obligatoires du Pass groupe (55 000 F CFA)</h4>
               <p class="text-muted" style="margin: 0;">
@@ -205,7 +200,6 @@
           </form>
         </div>
 
-        <!-- Étape 3 -->
         <div class="card step-panel" id="step-panel-3" hidden>
           <h3 class="card__title">Étape 3 : Paiement et confirmation</h3>
           <div id="step3-summary"></div>
@@ -257,7 +251,6 @@
       </div>
     </section>
 
-    <!-- Vérification d'un ticket -->
     <section class="section" id="verifier" aria-labelledby="verifier-titre">
       <div class="container">
         <header class="section-header">
@@ -288,7 +281,6 @@
       </div>
     </section>
 
-    <!-- Conditions de vente -->
     <section class="section section--alt" id="conditions-vente" aria-labelledby="cgv-titre">
       <div class="container">
         <header class="section-header">
@@ -317,7 +309,6 @@
     </section>
   </main>
 
-  <!-- Fenêtre modale « Prends tes pass » -->
   <div class="dialog-backdrop" id="quick-pass-backdrop" role="dialog" aria-modal="true" aria-labelledby="quick-pass-title" hidden>
     <div class="dialog">
       <div class="dialog__header">

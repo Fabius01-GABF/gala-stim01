@@ -1,5 +1,5 @@
 /**
- * Contrôleur modulaire des pages secondaires (Phase 5).
+ * Contrôleur modulaire des pages secondaires.
  * Lit le marqueur <body data-page="..."> et hydrate la page depuis content.json.
  */
 
@@ -50,10 +50,6 @@ async function initSecondaryPage() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   À propos
-   -------------------------------------------------------------------------- */
-
 function renderAPropos(content) {
   const devEl = document.getElementById('apropos-developpement');
   const schoolsEl = document.getElementById('apropos-schools');
@@ -77,10 +73,6 @@ function renderAPropos(content) {
       .join('');
   }
 }
-
-/* --------------------------------------------------------------------------
-   Programme (chronologie, filtre par temps fort, export .ics)
-   -------------------------------------------------------------------------- */
 
 function renderProgramme(content) {
   const prog = content?.programme || {};
@@ -182,10 +174,6 @@ function renderProgramme(content) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Dress code
-   -------------------------------------------------------------------------- */
-
 function renderDressCode(content) {
   const dc = content?.dressCode || {};
   const renderList = (id, items) => {
@@ -198,10 +186,6 @@ function renderDressCode(content) {
   renderList('dress-femmes-list', dc.conseilsFemmes);
   renderList('dress-hommes-list', dc.conseilsHommes);
 }
-
-/* --------------------------------------------------------------------------
-   Lieu et accès (état « à venir » puis carte OpenStreetMap)
-   -------------------------------------------------------------------------- */
 
 function renderLieu(content) {
   const lieu = content?.evenement?.lieu || {};
@@ -234,10 +218,6 @@ function renderLieu(content) {
     initValidatedForm(alertForm, { content, endpoint: SITE_CONFIG.forms.alertEndpoint });
   }
 }
-
-/* --------------------------------------------------------------------------
-   Comité d'organisation
-   -------------------------------------------------------------------------- */
 
 function renderComite(content) {
   const comite = content?.comite || {};
@@ -288,10 +268,6 @@ function renderComite(content) {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Établissements et entités
-   -------------------------------------------------------------------------- */
-
 function renderEtablissements(content) {
   const grid = document.getElementById('etablissements-grid');
   if (!grid) return;
@@ -322,10 +298,6 @@ function renderEtablissements(content) {
     )
     .join('');
 }
-
-/* --------------------------------------------------------------------------
-   Sponsors et partenaires (FEUA en vedette, niveaux, emplacements vides, galerie)
-   -------------------------------------------------------------------------- */
 
 function renderSponsors(content) {
   const sp = content?.sponsors || {};
@@ -432,10 +404,6 @@ function renderSponsors(content) {
     initValidatedForm(partnerForm, { content, endpoint: SITE_CONFIG.forms.partnerEndpoint });
   }
 }
-
-/* --------------------------------------------------------------------------
-   Galerie + Visionneuse plein écran (clavier et tactile)
-   -------------------------------------------------------------------------- */
 
 function renderGalerie(content) {
   const gal = content?.galerie || {};
@@ -599,10 +567,6 @@ function openLightbox(items, startIndex, restoreEl) {
   update();
   closeBtn.focus();
 }
-
-/* --------------------------------------------------------------------------
-   Actualités, Téléchargements, FAQ, Espace médias, Mentions, Confidentialité
-   -------------------------------------------------------------------------- */
 
 function renderActualites(content) {
   const act = content?.actualites || {};

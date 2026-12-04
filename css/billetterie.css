@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Billetterie, parcours en 3 étapes, vérification et page Merci (Phase 4)
-   ========================================================================== */
-
-/* Stepper 3 étapes */
 .stepper {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -66,7 +61,6 @@
   display: none;
 }
 
-/* Lignes de sélection à compteurs (- / +) */
 .qty-list {
   display: flex;
   flex-direction: column;
@@ -174,7 +168,6 @@
   color: var(--or-clair);
 }
 
-/* Formulaire complémentaire Pass groupe */
 .group-box {
   padding: var(--espace-4);
   border-radius: var(--rayon-sm);
@@ -195,7 +188,6 @@
   gap: var(--espace-2);
 }
 
-/* Moyens de paiement */
 .pay-options {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -245,7 +237,6 @@
   padding-left: 1.6rem;
 }
 
-/* Ticket numérique (page Merci) */
 .digital-ticket {
   --dt-accent: var(--pass-simple);
   display: grid;
@@ -299,7 +290,6 @@
   height: 100%;
 }
 
-/* Impression du ticket numérique sur la page Merci */
 @media print {
   body {
     background-color: #FFFFFF;

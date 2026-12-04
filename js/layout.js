@@ -8,6 +8,7 @@ import { escapeHtml, hydrateBindings } from './content-loader.js';
 import { initValidatedForm } from './components.js';
 import { initFloatingTickets } from './floating-tickets.js';
 import { initHelpWidget } from './help-widget.js';
+import { initScrollReveal } from './reveal.js';
 import { getIconSvg } from './icons.js';
 
 /**
@@ -37,7 +38,6 @@ export function initPageLayout(content, options = {}) {
   const liensSecondaires = Array.isArray(nav.liensSecondaires) ? nav.liensSecondaires : [];
   const liensLegaux = Array.isArray(nav.liensLegaux) ? nav.liensLegaux : [];
 
-  // 1. Lien d'évitement en tout début de body
   let skipLink = document.querySelector('.skip-link');
   if (!skipLink) {
     skipLink = document.createElement('a');
@@ -47,7 +47,6 @@ export function initPageLayout(content, options = {}) {
   }
   skipLink.textContent = nav.lienEvitement || 'Aller au contenu';
 
-  // 2. En-tête fixe
   let headerSlot = document.getElementById('site-header-slot');
   if (!headerSlot) {
     headerSlot = document.createElement('div');
@@ -160,7 +159,6 @@ export function initPageLayout(content, options = {}) {
     </div>
   `;
 
-  // 3. Fil d'Ariane sur les pages secondaires
   const mainEl = document.getElementById('contenu');
   if (mainEl && !transparentHeader) {
     mainEl.classList.add('page-offset');
@@ -186,7 +184,6 @@ export function initPageLayout(content, options = {}) {
     `;
   }
 
-  // 4. Pied de page partagé
   let footerSlot = document.getElementById('site-footer-slot');
   if (!footerSlot) {
     footerSlot = document.createElement('div');
@@ -301,7 +298,6 @@ export function initPageLayout(content, options = {}) {
     </footer>
   `;
 
-  // 5. Comportements interactifs (en-tête au défilement, menu mobile, formulaire pied de page, retour haut)
   setupHeaderScroll();
   setupMobileMenu();
   setupBackToTop();
@@ -322,6 +318,7 @@ export function initPageLayout(content, options = {}) {
     initHelpWidget(content);
   }
 
+  initScrollReveal();
   hydrateBindings(content);
 }
 

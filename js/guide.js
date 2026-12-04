@@ -1,5 +1,5 @@
 /**
- * Script de la page guide-composants.html (livrable Phase 1).
+ * Script de la page guide-composants.html (livrable.).
  * Alimente chaque démonstration de composant depuis content.json.
  */
 

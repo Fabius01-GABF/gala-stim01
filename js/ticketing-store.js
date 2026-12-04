@@ -1,6 +1,6 @@
 /**
  * Gestion locale du panier, des commandes simulées, de la passerelle (config.js)
- * et de la vérification des tickets — Phase 4.
+ * et de la vérification des tickets —.
  * Aucune clé secrète ni donnée sensible n'est stockée dans le code.
  */
 
@@ -45,7 +45,6 @@ export function saveCart(cart) {
   try {
     sessionStorage.setItem(CART_KEY, JSON.stringify(clean));
   } catch {
-    // Stockage indisponible (navigation privée stricte)
   }
   return clean;
 }
@@ -145,7 +144,6 @@ export function createOrderRecord(params, content) {
     localStorage.setItem(ORDERS_KEY, JSON.stringify(existing.slice(0, 30)));
     sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order));
   } catch {
-    // Ignorer si localStorage bloqué
   }
 
   return order;
@@ -264,7 +262,6 @@ export async function processPayment(orderParams, content, opts = {}) {
     };
   }
 
-  // Mode simulation (par défaut)
   await wait(850);
   const order = createOrderRecord(orderParams, content);
   return { ok: true, order };

@@ -182,14 +182,12 @@ function buildMatrix(version, codewords, maskId) {
   drawFinder(0, n - 7);
   drawFinder(n - 7, 0);
 
-  // Motifs de synchronisation
   for (let i = 8; i < n - 8; i += 1) {
     const bit = i % 2 === 0 ? 1 : 0;
     setModule(6, i, bit, true);
     setModule(i, 6, bit, true);
   }
 
-  // Motifs d'alignement (en évitant les 3 coins des finder patterns)
   if (spec.align.length >= 2) {
     for (let i = 0; i < spec.align.length; i += 1) {
       for (let j = 0; j < spec.align.length; j += 1) {
@@ -208,7 +206,6 @@ function buildMatrix(version, codewords, maskId) {
     }
   }
 
-  // Dark module
   setModule(n - 8, 8, 1, true);
 
   // Réserver zones de format
@@ -223,7 +220,6 @@ function buildMatrix(version, codewords, maskId) {
     if (i < 7) reserved[n - 1 - i][8] = 1;
   }
 
-  // Placement des bits de données en zigzag
   let bitIdx = 0;
   const totalBits = codewords.length * 8;
   let dir = -1;

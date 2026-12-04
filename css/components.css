@@ -1,13 +1,3 @@
-/* ==========================================================================
-   Composants de base — Gala de Confraternité des STIM · Édition 1.0
-   Boutons, étiquettes, cartes, tickets, badge de date, accordéon,
-   dialogue modal, formulaires et retours d'état.
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Boutons (cible tactile >= 44 px, dégradé or réservé au bouton principal)
-   -------------------------------------------------------------------------- */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -56,6 +46,7 @@
 .btn--primary:hover:not(:disabled) {
   color: var(--bordeaux);
   filter: brightness(1.06);
+  transform: translateY(-2px);
 }
 
 .btn--secondary {
@@ -68,6 +59,7 @@
   background-color: var(--filet);
   color: var(--or-clair);
   border-color: var(--or-clair);
+  transform: translateY(-2px);
 }
 
 .btn--ghost {
@@ -98,10 +90,6 @@
   align-items: center;
   gap: var(--espace-3);
 }
-
-/* --------------------------------------------------------------------------
-   2. Étiquettes et statuts
-   -------------------------------------------------------------------------- */
 
 .tag {
   display: inline-flex;
@@ -166,10 +154,6 @@
   letter-spacing: 0.08em;
   transform: rotate(-6deg);
 }
-
-/* --------------------------------------------------------------------------
-   3. Cartes et états « à venir »
-   -------------------------------------------------------------------------- */
 
 .card {
   display: flex;
@@ -247,10 +231,6 @@
   gap: var(--espace-3);
 }
 
-/* --------------------------------------------------------------------------
-   4. Composant Ticket (encoches latérales et ligne de perforation pointillée)
-   -------------------------------------------------------------------------- */
-
 .ticket {
   --ticket-accent: var(--pass-simple);
   --ticket-badge-bg: var(--pass-simple);
@@ -262,6 +242,11 @@
   background-color: var(--brun);
   border: 1.5px solid var(--ticket-accent);
   overflow: hidden;
+  transition: transform var(--duree-rapide) var(--courbe), border-color var(--duree-rapide) var(--courbe);
+}
+
+.ticket:hover {
+  transform: translateY(-3px);
 }
 
 .ticket--simple {
@@ -272,7 +257,6 @@
 
 .ticket--binome {
   --ticket-accent: var(--pass-binome);
-  /* Contraste AA garanti pour texte blanc sur badge rouge foncé (#B71C1C) tout en gardant le filet #E53935 */
   --ticket-badge-bg: #B71C1C;
   --ticket-badge-fg: var(--blanc);
 }
@@ -335,7 +319,6 @@
   color: var(--beige);
 }
 
-/* Ligne de perforation pointillée avec encoches latérales */
 .ticket__perforation {
   position: relative;
   height: 24px;
@@ -404,10 +387,6 @@
 .ticket__action {
   margin-top: auto;
 }
-
-/* --------------------------------------------------------------------------
-   5. Badge circulaire de date à texte en couronne
-   -------------------------------------------------------------------------- */
 
 .date-badge {
   position: relative;
@@ -481,10 +460,6 @@
   color: var(--blanc);
 }
 
-/* --------------------------------------------------------------------------
-   6. Accordéon accessible
-   -------------------------------------------------------------------------- */
-
 .accordion {
   display: flex;
   flex-direction: column;
@@ -544,6 +519,7 @@
   padding: 0 var(--espace-5) var(--espace-4);
   color: var(--beige);
   border-top: 1px solid rgba(90, 42, 23, 0.5);
+  animation: panel-reveal var(--duree-rapide) var(--courbe);
 }
 
 .accordion__panel[hidden] {
@@ -554,10 +530,6 @@
   margin-bottom: 0;
   padding-top: var(--espace-3);
 }
-
-/* --------------------------------------------------------------------------
-   7. Dialogue modal accessible (piège de focus + touche Échap)
-   -------------------------------------------------------------------------- */
 
 .dialog-backdrop {
   position: fixed;
@@ -648,10 +620,6 @@
   padding-top: var(--espace-3);
   border-top: 1px solid var(--filet);
 }
-
-/* --------------------------------------------------------------------------
-   8. Formulaires et validation
-   -------------------------------------------------------------------------- */
 
 .form {
   display: flex;
@@ -760,7 +728,6 @@
   color: var(--beige);
 }
 
-/* Champ piège anti-spam masqué visuellement mais présent dans le DOM */
 .field--trap {
   position: absolute;
   left: -9999px;
@@ -771,7 +738,6 @@
   pointer-events: none;
 }
 
-/* Bandeaux de retour d'état */
 .notice {
   display: flex;
   align-items: flex-start;
@@ -806,10 +772,6 @@
 .notice[hidden] {
   display: none;
 }
-
-/* --------------------------------------------------------------------------
-   9. Éléments du guide des composants
-   -------------------------------------------------------------------------- */
 
 .swatch-card {
   display: flex;
@@ -848,10 +810,6 @@
   font-size: var(--texte-xs);
   color: var(--beige);
 }
-
-/* --------------------------------------------------------------------------
-   10. En-tête de héros (base Phase 1) et spécimens typographiques
-   -------------------------------------------------------------------------- */
 
 .hero-shell {
   padding-block: 7rem var(--espace-10);

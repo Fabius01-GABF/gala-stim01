@@ -293,7 +293,6 @@ function setupMobileSheet(root) {
     if (event.target === backdrop) closeSheet();
   });
 
-  // Fermeture par glissement vers le bas sur mobile
   sheet.addEventListener(
     'touchstart',
     (event) => {
