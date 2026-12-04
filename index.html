@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Gala de Confraternité des STIM, Édition 1.0 · 19 décembre 2026</title>
+  <meta
+    name="description"
+    content="Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche J’y serai."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body id="top">
+  <div id="site-header-slot"></div>
+
+  <main id="contenu" tabindex="-1">
+    <div id="content-load-error" class="container" hidden>
+      <div class="notice notice--error" role="alert">
+        <span>Impossible de charger content.json. Ouvrez le site via un serveur HTTP statique.</span>
+      </div>
+    </div>
+
+    <section class="hero-shell motif-filigrane" aria-labelledby="hero-title">
+      <div class="container hero-shell__grid">
+        <div>
+          <p class="hero-shell__kicker" data-content="heros.surTitre"></p>
+          <h1 class="hero-shell__title" id="hero-title">
+            <span data-content="heros.titreAvant"></span>
+            <span class="hero-shell__title-row">
+              <span class="text-gold-gradient" data-content="heros.titreOr"></span>
+              <span class="tag--edition" data-content="heros.etiquetteEdition"></span>
+            </span>
+            <span data-content="heros.titreApres"></span>
+          </h1>
+          <p class="hero-shell__signature script-accent" data-content="heros.accroche"></p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="billetterie.html" data-content="heros.boutonPrincipal"></a>
+            <a class="btn btn--secondary" href="jy-serai.html" data-content="heros.boutonSecondaire"></a>
+            <a class="btn btn--ghost" href="guide-composants.html">Guide des composants (Phase 1)</a>
+          </div>
+        </div>
+
+        <div class="hero-shell__aside">
+          <div id="home-date-badge"></div>
+          <p class="script-accent text-gold" data-content="evenement.lieu.valeur"></p>
+          <span class="tag tag--bientot" data-content="evenement.dressCode.titre"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="infos-cles-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow" data-content="meta.edition"></span>
+          <h2 class="section-header__title" id="infos-cles-titre">Informations établies</h2>
+          <p class="section-header__desc" data-content="aPropos.ouverture"></p>
+        </header>
+        <div class="grid grid--4" id="home-infos-cles"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="pass-apercu-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Billetterie</span>
+          <h2 class="section-header__title" id="pass-apercu-titre" data-content="billetterie.titre"></h2>
+          <p class="section-header__desc" data-content="billetterie.sousTitre"></p>
+        </header>
+        <div class="grid grid--3" id="home-passes-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="statuts-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Transparence</span>
+          <h2 class="section-header__title" id="statuts-titre">État des rubriques et confirmations</h2>
+          <p class="section-header__desc">
+            Toutes les données variables sont lues depuis content.json. Les éléments non encore validés affichent un état «&nbsp;à venir&nbsp;».
+          </p>
+        </header>
+        <div class="grid grid--2" id="home-statuts-grid"></div>
+      </div>
+    </section>
+
+    <noscript>
+      <section class="section">
+        <div class="container">
+          <div class="notice">
+            <span>
+              Gala de Confraternité des STIM, Édition 1.0 — Samedi 19 décembre 2026 — Dress code traditionnel — Pass simple 6 000 F CFA, pass binôme 10 000 F CFA, pass groupe 55 000 F CFA — Contact : +229 01 62 38 24 49.
+            </span>
+          </div>
+        </div>
+      </section>
+    </noscript>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script type="module" src="js/home-phase1.js"></script>
+</body>
+</html>

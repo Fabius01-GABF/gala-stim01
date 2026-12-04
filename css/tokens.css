@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Variables de design — Gala de Confraternité des STIM · Édition 1.0
+   Charte officielle (Annexe A du document de référence)
+   ========================================================================== */
+
+:root {
+  /* Palette officielle */
+  --bordeaux: #1E0804;
+  --brun: #2C120B;
+  --filet: #5A2A17;
+  --or: #F5A623;
+  --or-clair: #FFD93A;
+  --blanc: #FFFFFF;
+  --beige: #D9B9A6;
+
+  /* Couleurs des pass */
+  --pass-simple: #F5A623;
+  --pass-binome: #E53935;
+  --pass-groupe: #5BD33A;
+
+  /* Dégradé réservé aux boutons principaux, à un mot du titre et au bloc nom du générateur */
+  --degrade-or: linear-gradient(90deg, #FFD93A, #F5A623);
+
+  /* États sémantiques accessibles sur fond sombre */
+  --succes-fond: #1B3B1A;
+  --succes-texte: #B7F0AD;
+  --succes-bordure: #5BD33A;
+  --erreur-fond: #4A1412;
+  --erreur-texte: #FFD2CF;
+  --erreur-bordure: #E53935;
+  --info-fond: #3A220B;
+  --info-texte: #FFD93A;
+  --info-bordure: #F5A623;
+
+  /* Typographie (deux familles maximum : Montserrat et Dancing Script) */
+  --police: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --police-script: 'Dancing Script', Georgia, cursive;
+
+  /* Échelle typographique */
+  --texte-xs: 0.75rem;      /* 12 px */
+  --texte-sm: 0.875rem;     /* 14 px */
+  --texte-base: 1rem;       /* 16 px */
+  --texte-md: 1.125rem;     /* 18 px */
+  --texte-lg: 1.25rem;      /* 20 px */
+  --texte-xl: 1.5rem;       /* 24 px */
+  --texte-2xl: clamp(1.5rem, 3vw, 2.25rem);
+  --texte-heros: clamp(2.5rem, 6vw, 5.5rem); /* 40 px mobile à 88 px ordinateur */
+
+  /* Rayons et conteneur */
+  --rayon: 14px;
+  --rayon-sm: 8px;
+  --rayon-pill: 999px;
+  --max: 1120px;
+
+  /* Espacements */
+  --espace-1: 0.25rem;
+  --espace-2: 0.5rem;
+  --espace-3: 0.75rem;
+  --espace-4: 1rem;
+  --espace-5: 1.5rem;
+  --espace-6: 2rem;
+  --espace-8: 3rem;
+  --espace-10: 4rem;
+  --espace-12: 5.5rem;
+
+  /* Cible tactile minimale WCAG 2.2 AA */
+  --cible-min: 44px;
+
+  /* Transitions (200 ms à 400 ms) */
+  --duree-rapide: 200ms;
+  --duree-normale: 300ms;
+  --duree-lente: 400ms;
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Couches z-index */
+  --z-base: 1;
+  --z-header: 40;
+  --z-flottant: 50;
+  --z-menu-mobile: 70;
+  --z-dialogue: 90;
+  --z-evitement: 100;
+
+  /* Focus visible */
+  --focus-anneau: 0 0 0 3px #1E0804, 0 0 0 5px #FFD93A;
+}

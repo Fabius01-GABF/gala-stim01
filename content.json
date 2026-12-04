@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "lang": "fr-BJ",
+    "nomOfficiel": "Gala de Confraternité des STIM",
+    "edition": "Édition 1.0",
+    "monogramme": "STIM 1.0",
+    "signature": "Devines quoi\u00A0? J’y serai.",
+    "sigleStim": "Sciences, Technologies, Ingénierie et Mathématiques",
+    "organisateurs": "Les Bureaux de Sections Fédérales d’Entités",
+    "organisateursIntro": "Les Bureaux de Sections Fédérales d’Entités présentent",
+    "hashtag": "#GalaSTIM1",
+    "creditConception": "Conçu par GABF Graphika",
+    "creditConceptionValide": false,
+    "bandeauDefilant": "Gala de Confraternité des STIM · Édition 1.0 · 19 décembre 2026"
+  },
+  "evenement": {
+    "dateIso": "2026-12-19",
+    "dateAffichage": "Samedi 19 décembre 2026",
+    "dateCourte": "19 déc. 2026",
+    "badgeCouronne": "GALA DE CONFRATERNITÉ DES STIM ÉDITION 1.0",
+    "badgeMois": "DEC.",
+    "badgeJour": "19",
+    "badgeAnnee": "2026",
+    "heure": {
+      "statut": "a_venir",
+      "valeur": "Heure à confirmer",
+      "detail": "L’horaire d’ouverture des portes et le déroulé exact seront annoncés prochainement."
+    },
+    "dressCode": {
+      "statut": "confirme",
+      "valeur": "Traditionnel",
+      "titre": "Dress code\u00A0: traditionnel",
+      "resume": "Tenue traditionnelle béninoise et africaine exigée pour célébrer nos cultures et notre confraternité."
+    },
+    "lieu": {
+      "statut": "a_venir",
+      "valeur": "Lieu à venir",
+      "mention": "Annonce prochaine",
+      "texteCourt": "Le lieu du gala sera annoncé très prochainement. Laisse-nous ton contact pour être prévenu en premier.",
+      "adresse": "À confirmer par le comité d’organisation",
+      "ville": "Bénin",
+      "coordonnees": null,
+      "acces": []
+    },
+    "contact": {
+      "telephone": "+229 01 62 38 24 49",
+      "telephoneHref": "tel:+2290162382449",
+      "whatsapp": "2290162382449",
+      "emailStatut": "a_venir",
+      "email": "Adresse e-mail officielle à confirmer",
+      "horairesReponse": "Réponse du lundi au samedi, de 09 h 00 à 19 h 00."
+    }
+  },
+  "navigation": {
+    "lienEvitement": "Aller au contenu",
+    "ctaPrincipal": "Prendre mon pass",
+    "rappelBarre": "19 déc. 2026 · Lieu à venir",
+    "ouvrirMenu": "Ouvrir le menu de navigation",
+    "fermerMenu": "Fermer le menu",
+    "liens": [
+      { "id": "accueil", "numero": "00", "label": "Accueil", "href": "index.html" },
+      { "id": "a-propos", "numero": "01", "label": "À propos", "href": "a-propos.html" },
+      { "id": "programme", "numero": "02", "label": "Programme", "href": "programme.html" },
+      { "id": "billetterie", "numero": "03", "label": "Billetterie", "href": "billetterie.html" },
+      { "id": "jy-serai", "numero": "04", "label": "J’y serai", "href": "jy-serai.html" },
+      { "id": "comite", "numero": "05", "label": "Comité", "href": "comite.html" },
+      { "id": "sponsors", "numero": "06", "label": "Sponsors", "href": "sponsors.html" },
+      { "id": "galerie", "numero": "07", "label": "Galerie", "href": "galerie.html" },
+      { "id": "contact", "numero": "08", "label": "Contact", "href": "contact.html" }
+    ],
+    "liensSecondaires": [
+      { "label": "Dress code", "href": "dress-code.html" },
+      { "label": "Lieu et accès", "href": "lieu.html" },
+      { "label": "Établissements", "href": "etablissements.html" },
+      { "label": "Actualités", "href": "actualites.html" },
+      { "label": "Téléchargements", "href": "telechargements.html" },
+      { "label": "Espace médias", "href": "espace-medias.html" },
+      { "label": "FAQ", "href": "faq.html" },
+      { "label": "Guide composants", "href": "guide-composants.html" }
+    ],
+    "liensLegaux": [
+      { "label": "Mentions légales", "href": "mentions.html" },
+      { "label": "Confidentialité et conditions de vente", "href": "confidentialite.html" }
+    ]
+  },
+  "etats": {
+    "a_venir": {
+      "badge": "À venir",
+      "descriptionDefaut": "Information en cours de confirmation par le comité d’organisation."
+    },
+    "bientot": {
+      "badge": "Bientôt dévoilé"
+    },
+    "confirme": {
+      "badge": "Confirmé"
+    },
+    "termine": {
+      "badge": "Clôturé"
+    }
+  },
+  "heros": {
+    "surTitre": "Les Bureaux de Sections Fédérales d’Entités présentent",
+    "titreAvant": "Gala de",
+    "titreOr": "Confraternité",
+    "titreApres": "des STIM",
+    "etiquetteEdition": "Édition 1.0",
+    "accroche": "Devines quoi\u00A0? J’y serai.",
+    "boutonPrincipal": "Prendre mon pass",
+    "boutonSecondaire": "Créer mon affiche J’y serai",
+    "compteARebours": {
+      "jours": "Jours",
+      "heures": "Heures",
+      "minutes": "Minutes",
+      "secondes": "Secondes",
+      "aujourdHui": "Le gala a lieu aujourd’hui",
+      "termine": "Merci d’être venus"
+    },
+    "visuel": {
+      "src": "assets/images/hero-portrait.png",
+      "alt": "Jeune femme souriante en tenue traditionnelle rose ornée de motifs cachemire, tenant un tambour traditionnel, sur l’affiche officielle du Gala de Confraternité des STIM"
+    }
+  },
+  "infosCles": [
+    {
+      "id": "date",
+      "icone": "calendar",
+      "titre": "Date",
+      "valeur": "Samedi 19 décembre 2026",
+      "mention": "Heure exacte à confirmer",
+      "lien": "programme.html",
+      "lienTexte": "Voir le programme"
+    },
+    {
+      "id": "lieu",
+      "icone": "map-pin",
+      "titre": "Lieu",
+      "valeur": "À venir",
+      "mention": "Annonce prochaine",
+      "lien": "lieu.html",
+      "lienTexte": "Être prévenu à l’annonce"
+    },
+    {
+      "id": "dress-code",
+      "icone": "sparkles",
+      "titre": "Dress code",
+      "valeur": "Traditionnel",
+      "mention": "Tenues culturelles et créateurs locaux",
+      "lien": "dress-code.html",
+      "lienTexte": "Consulter le guide"
+    },
+    {
+      "id": "pass",
+      "icone": "ticket",
+      "titre": "Billetterie",
+      "valeur": "Pass dès 6 000 F CFA",
+      "mention": "Simple, binôme et groupe",
+      "lien": "billetterie.html",
+      "lienTexte": "Choisir mon pass"
+    }
+  ],
+  "aPropos": {
+    "statut": "confirme",
+    "titre": "Un rendez-vous de confraternité entre filières STIM",
+    "ouverture": "Le Gala de Confraternité des STIM est la première rencontre officielle qui rassemble, dans une même soirée, les étudiants des filières scientifiques et techniques de nos établissements. Il est porté par les Bureaux de Sections Fédérales d’Entités.",
+    "developpement": [
+      "Né de la volonté de créer des passerelles durables entre futurs ingénieurs, techniciens et chercheurs des sciences, technologies, ingénierie et mathématiques, ce gala célèbre la solidarité estudiantine et la fierté culturelle béninoise.",
+      "Autour d’une soirée en tenue traditionnelle, les délégations des différents campus partagent un moment de rencontre, de culture et de réseau."
+    ],
+    "citationComite": "«\u00A0Unis par les sciences, portés par la fraternité.\u00A0»",
+    "chiffresStatut": "a_venir",
+    "chiffresMessage": "Les chiffres de jauge et de délégations seront publiés après validation finale du comité."
+  },
+  "billetterie": {
+    "statut": "confirme",
+    "titre": "Choisis ton pass",
+    "sousTitre": "Trois formules adaptées aux étudiants, binômes et groupes. Les détails des prestations incluses sont en cours de confirmation.",
+    "pastilleFlottante": "Pass à partir de 6 000 F",
+    "fenetreTitre": "Prends tes pass",
+    "devise": "F CFA",
+    "deviseCourte": "F",
+    "moyensPaiementStatut": "a_venir",
+    "moyensPaiementMessage": "Passerelle Mobile Money (MTN MoMo, Moov Money, Celtiis Cash) et carte en cours d’activation. Paiement manuel accompagné possible via WhatsApp.",
+    "passes": [
+      {
+        "id": "simple",
+        "nom": "Pass simple",
+        "codeAffiche": "PASS SOLO",
+        "codeCourt": "6K",
+        "prix": 6000,
+        "prixFormate": "6 000 F CFA",
+        "prixCourt": "6 000 F",
+        "couleur": "simple",
+        "statut": "confirme",
+        "disponibiliteLabel": "Disponible",
+        "personnesIncluses": 1,
+        "personnesLabel": "1 personne",
+        "publicVise": "Étudiant, ancien ou invité individuel",
+        "inclusionsStatut": "a_venir",
+        "inclusions": [
+          "Entrée individuelle pour la soirée du 19 décembre 2026",
+          "Prestations détaillées du pass en cours de confirmation par le comité"
+        ],
+        "visuel": "assets/tickets/pass_solo.png"
+      },
+      {
+        "id": "binome",
+        "nom": "Pass binôme",
+        "codeAffiche": "PASS BINÔME",
+        "codeCourt": "10K",
+        "prix": 10000,
+        "prixFormate": "10 000 F CFA",
+        "prixCourt": "10 000 F",
+        "couleur": "binome",
+        "statut": "confirme",
+        "disponibiliteLabel": "Disponible",
+        "personnesIncluses": 2,
+        "personnesLabel": "2 personnes",
+        "publicVise": "Deux participants arrivant ensemble",
+        "inclusionsStatut": "a_venir",
+        "inclusions": [
+          "Entrée pour deux personnes le 19 décembre 2026",
+          "Prestations détaillées du pass en cours de confirmation par le comité"
+        ],
+        "visuel": "assets/tickets/pass_binome.jpg"
+      },
+      {
+        "id": "groupe",
+        "nom": "Pass groupe",
+        "codeAffiche": "PASS GROUPE",
+        "codeCourt": "55K",
+        "prix": 55000,
+        "prixFormate": "55 000 F CFA",
+        "prixCourt": "55 000 F",
+        "couleur": "groupe",
+        "statut": "confirme",
+        "disponibiliteLabel": "Disponible",
+        "personnesIncluses": null,
+        "personnesLabel": "Effectif du groupe à confirmer",
+        "publicVise": "Groupe d’étudiants, promotion ou table dédiée",
+        "inclusionsStatut": "a_venir",
+        "inclusions": [
+          "Formule collective pour la soirée du 19 décembre 2026",
+          "Nombre exact de personnes et prestations incluses à confirmer par le comité"
+        ],
+        "visuel": "assets/tickets/pass_groupe.jpg"
+      }
+    ],
+    "conditionsStatut": "a_venir",
+    "conditionsNotes": "Les modalités définitives de remboursement, de transfert de ticket et d’âge minimal seront confirmées par le comité avant l’ouverture de la passerelle en ligne."
+  },
+  "programme": {
+    "statut": "a_venir",
+    "titre": "Programme de la journée et de la soirée",
+    "carteAttenteTitre": "Programme en cours de finalisation",
+    "carteAttenteTexte": "Les créneaux horaires officiels, les intervenants et les temps forts validés seront publiés ici dès confirmation par le pôle programme.",
+    "noteAffiche": "Un avant-projet visuel figure dans les supports de communication en attente de validation définitive par le comité.",
+    "tempsForts": [
+      { "id": "accueil", "label": "Accueil", "statut": "bientot" },
+      { "id": "ceremonie", "label": "Cérémonie", "statut": "bientot" },
+      { "id": "diner", "label": "Dîner", "statut": "bientot" },
+      { "id": "spectacle", "label": "Spectacle", "statut": "bientot" },
+      { "id": "bal", "label": "Bal", "statut": "bientot" }
+    ],
+    "creneaux": []
+  },
+  "jySerai": {
+    "statut": "confirme",
+    "titre": "Crée ton affiche «\u00A0J’y serai\u00A0»",
+    "accroche": "Ajoute ta photo, écris ton nom, télécharge ton affiche et partage-la\u00A0: montre à tous que tu y seras.",
+    "confidentialiteNote": "Traitement 100\u00A0% local dans ton navigateur. Aucune photo n’est envoyée à un serveur.",
+    "conseils": [
+      "Visage centré et bien éclairé de face",
+      "Fond relativement uni pour un rendu net",
+      "Formats acceptés\u00A0: JPG, PNG ou WebP"
+    ]
+  },
+  "comite": {
+    "statut": "a_venir",
+    "titre": "Comité d’organisation",
+    "sousTitre": "Porté par les Bureaux de Sections Fédérales d’Entités.",
+    "etatVideTitre": "Liste bientôt publiée",
+    "etatVideTexte": "L’organigramme nominatif et les fiches des membres du comité seront affichés ici après validation du secrétariat général et accord des membres.",
+    "poles": [
+      "Présidence",
+      "Vice-présidence",
+      "Secrétariat général",
+      "Trésorerie",
+      "Communication et digital",
+      "Logistique",
+      "Protocole et accueil",
+      "Sponsoring et partenariats",
+      "Programme et animation",
+      "Sécurité",
+      "Restauration",
+      "Décoration",
+      "Technique son et lumière"
+    ],
+    "membres": []
+  },
+  "etablissements": {
+    "statut": "confirme",
+    "titre": "Établissements et entités",
+    "sousTitre": "Quatre écoles et instituts des filières scientifiques et techniques réunis autour de la première édition.",
+    "liste": [
+      {
+        "id": "enstp",
+        "sigle": "ENSTP",
+        "nomComplet": "École Nationale Supérieure des Travaux Publics",
+        "statut": "confirme",
+        "logo": "assets/logos/logo_ENSTP.png",
+        "description": "Établissement de formation supérieure dédié au génie civil, aux infrastructures et aux travaux publics.",
+        "lienOfficiel": "",
+        "lienStatut": "a_venir"
+      },
+      {
+        "id": "ensgep",
+        "sigle": "ENSGEP",
+        "nomComplet": "École Nationale Supérieure de Génie Énergétique et Procédés",
+        "statut": "confirme",
+        "logo": "assets/logos/logo_ensgep.jpg",
+        "description": "Établissement dédié à l’ingénierie énergétique, aux procédés industriels et aux systèmes durables.",
+        "lienOfficiel": "",
+        "lienStatut": "a_venir"
+      },
+      {
+        "id": "ensgmm",
+        "sigle": "ENSGMM",
+        "nomComplet": "École Nationale Supérieure de Génie Mathématique et Modélisation",
+        "statut": "confirme",
+        "logo": "assets/logos/logo_gmm.png",
+        "description": "Établissement consacré aux mathématiques appliquées, à la modélisation et au calcul scientifique.",
+        "lienOfficiel": "",
+        "lienStatut": "a_venir"
+      },
+      {
+        "id": "quatrieme-etablissement",
+        "sigle": "INSPEI (à confirmer)",
+        "nomComplet": "Quatrième établissement — Institut National Supérieur des Classes Préparatoires aux Études d’Ingénieur (à confirmer par le comité)",
+        "statut": "a_venir",
+        "logo": "assets/logos/logo_inspei.png",
+        "description": "Le logo de l’INSPEI figure sur les visuels officiels transmis. La dénomination officielle et le texte de présentation restent à confirmer par le comité.",
+        "lienOfficiel": "",
+        "lienStatut": "a_venir"
+      }
+    ]
+  },
+  "sponsors": {
+    "statut": "confirme",
+    "titre": "Sponsors et partenaires",
+    "appelPitch": "Associez votre marque à la première édition d’un rendez-vous qui fédère les futurs ingénieurs et techniciens du pays. Téléchargez le dossier de sponsoring.",
+    "dossierSponsoring": {
+      "statut": "a_venir",
+      "label": "Dossier de sponsoring (PDF à venir)",
+      "href": ""
+    },
+    "niveaux": [
+      { "id": "principal", "nom": "Sponsor principal", "emplacementsVides": 1 },
+      { "id": "or", "nom": "Sponsors or", "emplacementsVides": 2 },
+      { "id": "argent", "nom": "Sponsors argent", "emplacementsVides": 2 },
+      { "id": "partenaires", "nom": "Partenaires", "emplacementsVides": 2 },
+      { "id": "medias", "nom": "Partenaires médias", "emplacementsVides": 2 }
+    ],
+    "confirmes": [
+      {
+        "id": "feua",
+        "nom": "FEUA — Fédération des Étudiants de l’Université d’Abomey",
+        "sigle": "FEUA",
+        "niveau": "partenaires",
+        "vedette": true,
+        "statut": "confirme",
+        "logo": "assets/logos/logo_feua.jpg",
+        "description": "Organisation estudiantine la plus représentative de l’Université Nationale des Sciences, Technologies, Ingénierie et Mathématiques (UNSTIM) d’Abomey.",
+        "lienFacebook": "",
+        "lienFacebookStatut": "a_venir",
+        "lienFacebookLabel": "Page Facebook de la FEUA (lien à confirmer)"
+      }
+    ],
+    "aConfirmerDepuisAffiches": [
+      {
+        "id": "petiero",
+        "nom": "Petiero Soins et Beauté",
+        "logo": "assets/logos/petiero.jpeg",
+        "statut": "a_venir",
+        "remarque": "Logo présent sur l’affiche principale ; fiche officielle et niveau de partenariat à confirmer par le pôle sponsoring."
+      }
+    ],
+    "visuelAppel": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg"
+  },
+  "faq": {
+    "statut": "confirme",
+    "titre": "Questions fréquentes",
+    "items": [
+      {
+        "id": "acheter-pass",
+        "theme": "Billets et paiement",
+        "question": "Comment acheter un pass pour le gala\u00A0?",
+        "reponse": "Rendez-vous sur la page Billetterie ou ouvrez le module des pass pour choisir votre formule (simple, binôme ou groupe) et la quantité. Le règlement s’effectue via la passerelle paramétrée ou par validation manuelle via WhatsApp au +229 01 62 38 24 49."
+      },
+      {
+        "id": "pass-groupe",
+        "theme": "Billets et paiement",
+        "question": "Que couvre le pass groupe à 55 000 F CFA\u00A0?",
+        "reponse": "Le pass groupe est facturé 55 000 F CFA. Le nombre exact de personnes incluses et les avantages associés sont en cours de confirmation par la trésorerie et le comité."
+      },
+      {
+        "id": "lieu-evenement",
+        "theme": "Lieu et horaires",
+        "question": "Où et à quelle heure se déroule le Gala de Confraternité des STIM\u00A0?",
+        "reponse": "L’événement a lieu le samedi 19 décembre 2026. Le lieu précis et l’heure d’ouverture des portes sont à venir et seront annoncés prochainement."
+      },
+      {
+        "id": "dress-code",
+        "theme": "Dress code",
+        "question": "Quelle tenue porter le soir du gala\u00A0?",
+        "reponse": "Le dress code officiel est traditionnel. Les pagnes tissés, wax, bazin et tenues de cérémonie d’inspiration béninoise et africaine sont à l’honneur."
+      },
+      {
+        "id": "confidentialite-photo",
+        "theme": "J’y serai",
+        "question": "Mes photos importées dans le générateur «\u00A0J’y serai\u00A0» sont-elles enregistrées\u00A0?",
+        "reponse": "Non. Le traitement s’effectue localement dans votre navigateur sur un canvas HTML5. Aucune photo n’est envoyée ou stockée sur un serveur."
+      }
+    ]
+  },
+  "guideComposants": {
+    "titre": "Guide des composants et fondations",
+    "sousTitre": "Référentiel visuel et technique de la phase 1\u00A0: palette, typographie, grilles, boutons, étiquettes, cartes, tickets, badge de date, accordéon, dialogue et formulaires.",
+    "couleurs": [
+      { "nom": "Bordeaux profond", "variable": "--bordeaux", "hex": "#1E0804", "usage": "Fond principal, pied de page, texte sur or" },
+      { "nom": "Brun sombre", "variable": "--brun", "hex": "#2C120B", "usage": "Sections alternées, cartes, panneaux" },
+      { "nom": "Brun moyen", "variable": "--filet", "hex": "#5A2A17", "usage": "Filets, bordures, séparateurs" },
+      { "nom": "Or ambre", "variable": "--or", "hex": "#F5A623", "usage": "Accent principal, boutons, liens actifs" },
+      { "nom": "Jaune or clair", "variable": "--or-clair", "hex": "#FFD93A", "usage": "Début du dégradé or, mot clé du titre" },
+      { "nom": "Blanc", "variable": "--blanc", "hex": "#FFFFFF", "usage": "Texte principal sur fond sombre" },
+      { "nom": "Beige rosé", "variable": "--beige", "hex": "#D9B9A6", "usage": "Texte secondaire, légendes" },
+      { "nom": "Pass simple", "variable": "--pass-simple", "hex": "#F5A623", "usage": "Pastille et filet du pass simple" },
+      { "nom": "Pass binôme", "variable": "--pass-binome", "hex": "#E53935", "usage": "Pastille et filet du pass binôme" },
+      { "nom": "Pass groupe", "variable": "--pass-groupe", "hex": "#5BD33A", "usage": "Pastille et filet du pass groupe" }
+    ],
+    "demoDialogue": {
+      "boutonOuvrir": "Ouvrir le dialogue de démonstration",
+      "titre": "Détail de la formule — Aperçu composant",
+      "corps": "Ce dialogue modal illustre le piège de focus clavier, la fermeture par la touche Échap, le bouton de fermeture de 44 px minimum et les contrastes WCAG 2.2 AA sur fond brun sombre.",
+      "actionConfirmer": "Aller à la billetterie",
+      "actionFermer": "Fermer"
+    },
+    "demoFormulaire": {
+      "titre": "Formulaire de pré-alerte (démonstration phase 1)",
+      "description": "Validation en français, gestion du champ piège anti-spam et retour d’état sans appel serveur tant que config.js reste en mode simulation.",
+      "bouton": "M’inscrire aux alertes"
+    }
+  },
+  "piedDePage": {
+    "description": "Site officiel du Gala de Confraternité des STIM, Édition 1.0 — samedi 19 décembre 2026.",
+    "alerteTitre": "Être prévenu à l’annonce du lieu et du programme",
+    "alertePlaceholder": "Ton adresse e-mail ou numéro WhatsApp",
+    "alerteBouton": "M’alerter",
+    "retourHaut": "Haut de page",
+    "mentionEdition": "Édition 1.0 · Bénin"
+  },
+  "messagesUi": {
+    "chargementContenu": "Chargement des informations officielles…",
+    "erreurChargement": "Impossible de charger le fichier de contenu. Vérifiez que le site est ouvert via un serveur statique.",
+    "formulaireSimulation": "Mode simulation actif\u00A0: votre demande est validée localement. Configurez config.js pour l’envoi vers votre service externe.",
+    "formulaireSucces": "Merci\u00A0: votre demande a bien été enregistrée.",
+    "formulaireErreur": "Une erreur est survenue lors de l’envoi. Vous pouvez nous joindre au +229 01 62 38 24 49.",
+    "validation": {
+      "requis": "Ce champ est obligatoire.",
+      "emailInvalide": "Saisissez une adresse e-mail valide.",
+      "telephoneInvalide": "Saisissez un numéro de téléphone ou WhatsApp valide.",
+      "contactInvalide": "Saisissez une adresse e-mail ou un numéro de téléphone valide.",
+      "consentementRequis": "Veuillez accepter l’utilisation de vos coordonnées pour cette demande."
+    }
+  }
+}

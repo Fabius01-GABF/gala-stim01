@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Styles de base, typographie et accessibilité — Gala STIM Édition 1.0
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bordeaux);
+  color: var(--blanc);
+  font-family: var(--police);
+  font-size: var(--texte-base);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--or);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duree-rapide) var(--courbe);
+}
+
+a:hover {
+  color: var(--or-clair);
+}
+
+/* Focus visible conforme WCAG 2.2 AA */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-anneau);
+}
+
+/* Lien d'évitement */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: var(--espace-4);
+  z-index: var(--z-evitement);
+  padding: 0.75rem 1.25rem;
+  min-height: var(--cible-min);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--rayon-sm);
+  background: var(--degrade-or);
+  color: var(--bordeaux);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--duree-rapide) var(--courbe);
+}
+
+.skip-link:focus {
+  top: var(--espace-4);
+}
+
+/* Typographie */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--espace-3);
+  font-family: var(--police);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--blanc);
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: var(--texte-2xl);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.375rem, 2.5vw, 2rem);
+}
+
+h3 {
+  font-size: var(--texte-lg);
+}
+
+h4 {
+  font-size: var(--texte-md);
+}
+
+p {
+  margin: 0 0 var(--espace-4);
+  color: var(--beige);
+}
+
+.prose {
+  max-width: 70ch;
+}
+
+.text-muted {
+  color: var(--beige);
+}
+
+.text-gold {
+  color: var(--or);
+}
+
+.text-gold-gradient {
+  background: var(--degrade-or);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accent calligraphique réservé aux signatures, « Lieu à venir » et citations courtes */
+.script-accent {
+  font-family: var(--police-script);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* Motifs géométriques africains en filigrane discret (jamais derrière un texte long) */
+.motif-filigrane {
+  position: relative;
+  overflow: hidden;
+}
+
+.motif-filigrane::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F5A623' stroke-width='1.5'%3E%3Cpolygon points='48,6 90,48 48,90 6,48'/%3E%3Cpolygon points='48,22 74,48 48,74 22,48'/%3E%3Cpath d='M0 24 L24 0 M72 0 L96 24 M0 72 L24 96 M72 96 L96 72'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.motif-filigrane > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Utilitaires d'accessibilité */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Liste sans puces */
+.list-reset {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Respect strict de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

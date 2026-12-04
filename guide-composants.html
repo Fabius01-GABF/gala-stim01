@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Guide des composants — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta
+    name="description"
+    content="Charte graphique, variables de design et composants de base du site officiel du Gala de Confraternité des STIM, Édition 1.0."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body id="top">
+  <div id="site-header-slot"></div>
+
+  <main id="contenu" tabindex="-1">
+    <div id="content-load-error" class="container" hidden>
+      <div class="notice notice--error" role="alert">
+        <span>Impossible de charger content.json. Ouvrez le site via un serveur HTTP statique.</span>
+      </div>
+    </div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="guideComposants.titre"></h1>
+        <p class="page-hero__lead" data-content="guideComposants.sousTitre"></p>
+        <nav class="guide-toc" aria-label="Accès rapide aux composants">
+          <a href="#guide-couleurs">Couleurs</a>
+          <a href="#guide-typographie">Typographie</a>
+          <a href="#guide-boutons">Boutons</a>
+          <a href="#guide-etiquettes">Étiquettes</a>
+          <a href="#guide-cartes">Cartes</a>
+          <a href="#guide-tickets">Tickets</a>
+          <a href="#guide-badge-date">Badge de date</a>
+          <a href="#guide-accordeon">Accordéon</a>
+          <a href="#guide-dialogue">Dialogue modal</a>
+          <a href="#guide-formulaire">Formulaire</a>
+          <a href="#guide-grille">Grilles</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="guide-couleurs">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">01 · Palette</span>
+          <h2 class="section-header__title">Couleurs officielles et contrastes AA</h2>
+        </header>
+        <div class="grid grid--4" id="guide-palette-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="guide-typographie">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">02 · Typographie</span>
+          <h2 class="section-header__title">Montserrat et accent script Dancing Script</h2>
+        </header>
+        <div class="grid grid--2">
+          <div class="type-specimen">
+            <span class="type-specimen__meta">Titres et interface · Montserrat 600–800</span>
+            <h3 data-content="meta.nomOfficiel"></h3>
+            <p class="prose" data-content="aPropos.ouverture"></p>
+            <p class="text-muted" data-content="meta.sigleStim"></p>
+          </div>
+          <div class="type-specimen">
+            <span class="type-specimen__meta">Accent calligraphique · Dancing Script (signature, lieu à venir, citation courte)</span>
+            <p class="script-accent text-gold hero-shell__signature" data-content="meta.signature"></p>
+            <p class="script-accent text-gold" data-content="evenement.lieu.valeur"></p>
+            <p class="script-accent" data-content="aPropos.citationComite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide-boutons">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">03 · Boutons</span>
+          <h2 class="section-header__title">Hiérarchie d’action et cibles tactiles (44 px minimum)</h2>
+        </header>
+        <div class="card">
+          <div class="btn-group">
+            <button type="button" class="btn btn--primary" data-content="heros.boutonPrincipal"></button>
+            <button type="button" class="btn btn--secondary" data-content="heros.boutonSecondaire"></button>
+            <button type="button" class="btn btn--ghost" data-content="piedDePage.retourHaut"></button>
+            <button type="button" class="btn btn--primary btn--sm" data-content="navigation.ctaPrincipal"></button>
+            <button type="button" class="btn btn--primary" disabled>Indisponible</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="guide-etiquettes">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">04 · Étiquettes</span>
+          <h2 class="section-header__title">Étiquettes d’état et marqueur d’édition</h2>
+        </header>
+        <div class="card">
+          <div class="btn-group">
+            <span class="tag tag--or" data-content="evenement.dateCourte"></span>
+            <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge"></span></span>
+            <span class="tag tag--bientot"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.bientot.badge"></span></span>
+            <span class="tag tag--confirme"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.confirme.badge"></span></span>
+            <span class="tag tag--termine"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.termine.badge"></span></span>
+            <span class="tag--edition" data-content="heros.etiquetteEdition"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide-cartes">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">05 · Cartes</span>
+          <h2 class="section-header__title">Cartes standard, mise en avant et état «&nbsp;à venir&nbsp;»</h2>
+        </header>
+        <div class="grid grid--3" id="guide-cards-demo"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="guide-tickets">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">06 · Tickets</span>
+          <h2 class="section-header__title" data-content="billetterie.titre"></h2>
+          <p class="section-header__desc" data-content="billetterie.sousTitre"></p>
+        </header>
+        <div class="grid grid--3" id="guide-tickets-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="guide-badge-date">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">07 · Badge de date</span>
+          <h2 class="section-header__title">Badge circulaire à texte en couronne</h2>
+        </header>
+        <div class="card">
+          <div class="btn-group">
+            <div id="guide-date-badge-slot"></div>
+            <div>
+              <h3 data-content="evenement.dateAffichage"></h3>
+              <p class="text-muted" data-content="evenement.heure.valeur"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="guide-accordeon">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">08 · Accordéon</span>
+          <h2 class="section-header__title" data-content="faq.titre"></h2>
+        </header>
+        <div id="guide-accordion-slot"></div>
+      </div>
+    </section>
+
+    <section class="section" id="guide-dialogue">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">09 · Dialogue modal</span>
+          <h2 class="section-header__title">Fenêtre accessible avec piège de focus et touche Échap</h2>
+        </header>
+        <div class="card">
+          <div class="btn-group">
+            <button type="button" class="btn btn--primary" id="guide-dialog-open"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="guide-formulaire">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">10 · Formulaire</span>
+          <h2 class="section-header__title" data-content="guideComposants.demoFormulaire.titre"></h2>
+          <p class="section-header__desc" data-content="guideComposants.demoFormulaire.description"></p>
+        </header>
+        <div class="grid grid--sidebar">
+          <form class="card form" id="guide-alert-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="guide-nom">
+                Nom complet<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input class="input" id="guide-nom" name="nom" type="text" required placeholder="Votre prénom et nom" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="guide-contact">
+                E-mail ou numéro WhatsApp<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="guide-contact"
+                name="contact"
+                type="text"
+                data-validate="contact"
+                required
+                placeholder="+229 01 62 38 24 49 ou nom@exemple.bj"
+              />
+              <span class="field__hint">Utilisé uniquement pour les annonces officielles du gala.</span>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="guide-ecole">Établissement</label>
+              <select class="select" id="guide-ecole" name="etablissement">
+                <option value="">Sélectionner (facultatif)</option>
+                <option value="ENSTP">ENSTP</option>
+                <option value="ENSGEP">ENSGEP</option>
+                <option value="ENSGMM">ENSGMM</option>
+                <option value="INSPEI">INSPEI</option>
+                <option value="autre">Autre ou invité</option>
+              </select>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="checkbox-row" for="guide-consent">
+                <input id="guide-consent" name="consentement" type="checkbox" required />
+                <span>J’accepte de recevoir l’annonce du lieu et du programme par le comité.</span>
+              </label>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--trap" aria-hidden="true">
+              <label for="guide-trap">Champ de vérification</label>
+              <input id="guide-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn--primary" data-content="guideComposants.demoFormulaire.bouton"></button>
+            </div>
+            <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <aside class="card card--a-venir">
+            <h3 class="card__title" data-content="evenement.lieu.valeur"></h3>
+            <p class="card__body" data-content="evenement.lieu.texteCourt"></p>
+            <p class="card__body" data-content="evenement.contact.horairesReponse"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide-grille">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">11 · Grilles</span>
+          <h2 class="section-header__title">Système de grille réactif (360 px à 1440 px)</h2>
+        </header>
+        <div class="grid grid--4">
+          <div class="grid-demo-cell">Colonne 1 / 4</div>
+          <div class="grid-demo-cell">Colonne 2 / 4</div>
+          <div class="grid-demo-cell">Colonne 3 / 4</div>
+          <div class="grid-demo-cell">Colonne 4 / 4</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dialog-backdrop" id="guide-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="guide-dialog-title" hidden>
+    <div class="dialog">
+      <div class="dialog__header">
+        <h2 class="dialog__title" id="guide-dialog-title"></h2>
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        <p id="guide-dialog-body"></p>
+      </div>
+      <div class="dialog__footer">
+        <button type="button" class="btn btn--ghost" id="guide-dialog-cancel" data-dialog-close></button>
+        <a class="btn btn--primary" id="guide-dialog-confirm" href="billetterie.html"></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-slot"></div>
+
+  <script type="module" src="js/guide.js"></script>
+</body>
+</html>
