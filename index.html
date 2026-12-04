@@ -17,7 +17,40 @@
     content="Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA."
   />
   <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" as="image" href="assets/webp/hero-portrait-480.webp" fetchpriority="high" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Gala de Confraternité des STIM, Édition 1.0",
+    "startDate": "2026-12-19",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+      "@type": "Place",
+      "name": "À venir",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "BJ"
+      }
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Bureaux de Sections Fédérales d'Entités"
+    },
+    "offers": [
+      { "@type": "Offer", "name": "Pass simple", "price": "6000", "priceCurrency": "XOF" },
+      { "@type": "Offer", "name": "Pass binôme", "price": "10000", "priceCurrency": "XOF" },
+      { "@type": "Offer", "name": "Pass groupe", "price": "55000", "priceCurrency": "XOF" }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,26 +92,26 @@
     <section class="hero motif-filigrane" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div>
-          <p class="hero__kicker" data-content="heros.surTitre"></p>
+          <p class="hero__kicker" data-content="heros.surTitre">Les Bureaux de Sections Fédérales d’Entités présentent</p>
           <h1 class="hero__title" id="hero-title">
-            <span data-content="heros.titreAvant"></span>
+            <span data-content="heros.titreAvant">Gala de</span>
             <span class="hero__title-middle">
-              <span class="text-gold-gradient" data-content="heros.titreOr"></span>
-              <span class="tag--edition" data-content="heros.etiquetteEdition"></span>
+              <span class="text-gold-gradient" data-content="heros.titreOr">Confraternité</span>
+              <span class="tag--edition" data-content="heros.etiquetteEdition">Édition 1.0</span>
             </span>
-            <span data-content="heros.titreApres"></span>
+            <span data-content="heros.titreApres">des STIM</span>
           </h1>
-          <p class="hero__signature script-accent" data-content="heros.accroche"></p>
+          <p class="hero__signature script-accent" data-content="heros.accroche">Devines quoi&nbsp;? J’y serai.</p>
 
           <div class="hero__meta-row">
             <div id="hero-date-badge"></div>
             <div class="hero__meta-details">
-              <p class="script-accent hero__lieu-script" data-content="evenement.lieu.valeur"></p>
+              <p class="script-accent hero__lieu-script" data-content="evenement.lieu.valeur">Lieu à venir</p>
               <span class="tag tag--confirme">
                 <span class="tag__dot" aria-hidden="true"></span>
-                <span data-content="evenement.dressCode.titre"></span>
+                <span data-content="evenement.dressCode.titre">Dress code&nbsp;: traditionnel</span>
               </span>
-              <span class="text-muted" data-content="evenement.heure.valeur"></span>
+              <span class="text-muted" data-content="evenement.heure.valeur">Samedi 19 décembre 2026 · Heure à confirmer</span>
             </div>
           </div>
 
@@ -103,8 +136,8 @@
           <p class="countdown__status" id="hero-countdown-status" role="status" hidden></p>
 
           <div class="btn-group">
-            <a class="btn btn--primary" href="billetterie.html" data-content="heros.boutonPrincipal"></a>
-            <a class="btn btn--secondary" href="jy-serai.html" data-content="heros.boutonSecondaire"></a>
+            <a class="btn btn--primary" href="billetterie.html" data-content="heros.boutonPrincipal">Prendre mon pass</a>
+            <a class="btn btn--secondary" href="jy-serai.html" data-content="heros.boutonSecondaire">Créer mon affiche J’y serai</a>
           </div>
         </div>
 

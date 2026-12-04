@@ -1,0 +1,17 @@
+{
+  "name": "Gala de Confraternité des STIM, Édition 1.0",
+  "short_name": "Gala STIM 1.0",
+  "description": "Site officiel du Gala de Confraternité des STIM — samedi 19 décembre 2026.",
+  "lang": "fr-BJ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1E0804",
+  "theme_color": "#1E0804",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

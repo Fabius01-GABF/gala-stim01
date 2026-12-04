@@ -506,7 +506,7 @@
     "galerieVisuels": [
       { "src": "assets/affiches/FULL.jpg", "preview": "assets/webp/full-800.webp", "titre": "Affiche officielle du Gala", "alt": "Affiche officielle du Gala de Confraternité des STIM, Édition 1.0" },
       { "src": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "preview": "assets/webp/call-sponsors-600.webp", "titre": "Appel aux partenaires et sponsoring", "alt": "Affiche officielle Appel aux partenaires et sponsoring" },
-      { "src": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "preview": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "titre": "Ouverture de la billetterie", "alt": "Affiche Billetterie ouverte pour les trois pass du Gala" },
+      { "src": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "preview": "assets/webp/billetterie-600.webp", "titre": "Ouverture de la billetterie", "alt": "Affiche Billetterie ouverte pour les trois pass du Gala" },
       { "src": "assets/affiches/J_Y_SERAI.jpg", "preview": "assets/webp/j-y-serai-600.webp", "titre": "Modèle d’affiche J’y serai", "alt": "Modèle carré de l’affiche J’y serai" }
     ]
   },
@@ -585,14 +585,14 @@
     "presseSectionTexte": "La revue de presse et les articles médias seront ajoutés au fil des parutions.",
     "items": [
       { "id": "affiche-officielle", "categorie": "Campagne", "titre": "Affiche officielle Édition 1.0", "src": "assets/affiches/FULL.jpg", "thumb": "assets/webp/full-800.webp", "alt": "Affiche officielle du Gala de Confraternité des STIM, 19 décembre 2026" },
-      { "id": "affiche-billetterie", "categorie": "Billetterie", "titre": "Affiche Billetterie ouverte", "src": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "thumb": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "alt": "Affiche d’ouverture de la billetterie : Pass solo 6 000 F, binôme 10 000 F, groupe 55 000 F" },
+      { "id": "affiche-billetterie", "categorie": "Billetterie", "titre": "Affiche Billetterie ouverte", "src": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "thumb": "assets/webp/billetterie-600.webp", "alt": "Affiche d’ouverture de la billetterie : Pass solo 6 000 F, binôme 10 000 F, groupe 55 000 F" },
       { "id": "affiche-sponsors", "categorie": "Partenaires", "titre": "Appel aux partenaires et sponsoring", "src": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "thumb": "assets/webp/call-sponsors-600.webp", "alt": "Affiche Appel aux partenaires et sponsoring" },
       { "id": "affiche-jy-serai", "categorie": "Campagne", "titre": "Modèle d’affiche J’y serai", "src": "assets/affiches/J_Y_SERAI.jpg", "thumb": "assets/webp/j-y-serai-600.webp", "alt": "Affiche modèle personnalisable J’y serai" },
       { "id": "dress-portrait", "categorie": "Dress code", "titre": "Inspiration tenue traditionnelle", "src": "assets/images/hero-portrait.png", "thumb": "assets/webp/hero-portrait-480.webp", "alt": "Portrait en tenue traditionnelle béninoise de l’affiche officielle" },
-      { "id": "avant-projet-programme", "categorie": "Programme (avant-projet)", "titre": "Visuel de travail du programme (à confirmer)", "src": "assets/affiches/PROGRAMME_SOIREE.jpg", "thumb": "assets/affiches/PROGRAMME_SOIREE.jpg", "alt": "Avant-projet visuel du programme de la soirée, en attente de validation du comité" },
-      { "id": "ticket-solo", "categorie": "Tickets", "titre": "Visuel Pass simple (6 000 F CFA)", "src": "assets/tickets/pass_solo.png", "thumb": "assets/tickets/pass_solo.png", "alt": "Maquette du Pass solo à 6 000 F CFA" },
-      { "id": "ticket-binome", "categorie": "Tickets", "titre": "Visuel Pass binôme (10 000 F CFA)", "src": "assets/tickets/pass_binome.jpg", "thumb": "assets/tickets/pass_binome.jpg", "alt": "Maquette du Pass binôme à 10 000 F CFA" },
-      { "id": "ticket-groupe", "categorie": "Tickets", "titre": "Visuel Pass groupe (55 000 F CFA)", "src": "assets/tickets/pass_groupe.jpg", "thumb": "assets/tickets/pass_groupe.jpg", "alt": "Maquette du Pass groupe à 55 000 F CFA" }
+      { "id": "avant-projet-programme", "categorie": "Programme (avant-projet)", "titre": "Visuel de travail du programme (à confirmer)", "src": "assets/affiches/PROGRAMME_SOIREE.jpg", "thumb": "assets/webp/programme-600.webp", "alt": "Avant-projet visuel du programme de la soirée, en attente de validation du comité" },
+      { "id": "ticket-solo", "categorie": "Tickets", "titre": "Visuel Pass simple (6 000 F CFA)", "src": "assets/tickets/pass_solo.png", "thumb": "assets/webp/pass-solo-600.webp", "alt": "Maquette du Pass solo à 6 000 F CFA" },
+      { "id": "ticket-binome", "categorie": "Tickets", "titre": "Visuel Pass binôme (10 000 F CFA)", "src": "assets/tickets/pass_binome.jpg", "thumb": "assets/webp/pass-binome-600.webp", "alt": "Maquette du Pass binôme à 10 000 F CFA" },
+      { "id": "ticket-groupe", "categorie": "Tickets", "titre": "Visuel Pass groupe (55 000 F CFA)", "src": "assets/tickets/pass_groupe.jpg", "thumb": "assets/webp/pass-groupe-600.webp", "alt": "Maquette du Pass groupe à 55 000 F CFA" }
     ]
   },
   "actualites": {
@@ -637,7 +637,7 @@
     "sousTitre": "Ressources officielles prêtes au téléchargement et fichiers en cours de préparation par le pôle communication.",
     "disponibles": [
       { "titre": "Affiche officielle HD", "format": "JPG · 1472 × 1472 px", "poids": "839 Ko", "href": "assets/affiches/FULL.jpg", "thumb": "assets/webp/full-800.webp" },
-      { "titre": "Affiche Billetterie ouverte", "format": "JPG · 1080 × 1080 px", "poids": "533 Ko", "href": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "thumb": "assets/affiches/BILLETERIE_OUVERTE_.jpg" },
+      { "titre": "Affiche Billetterie ouverte", "format": "JPG · 1080 × 1080 px", "poids": "533 Ko", "href": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "thumb": "assets/webp/billetterie-600.webp" },
       { "titre": "Visuel Appel aux partenaires et sponsoring", "format": "JPG · 1080 × 1080 px", "poids": "516 Ko", "href": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "thumb": "assets/webp/call-sponsors-600.webp" },
       { "titre": "Affiche modèle «\u00A0J’y serai\u00A0»", "format": "JPG · 1080 × 1080 px", "poids": "389 Ko", "href": "assets/affiches/J_Y_SERAI.jpg", "thumb": "assets/webp/j-y-serai-600.webp" }
     ],
