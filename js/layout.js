@@ -6,6 +6,7 @@
 import SITE_CONFIG from '../config.js';
 import { escapeHtml, hydrateBindings } from './content-loader.js';
 import { initValidatedForm } from './components.js';
+import { initFloatingTickets } from './floating-tickets.js';
 import { getIconSvg } from './icons.js';
 
 /**
@@ -312,6 +313,10 @@ export function initPageLayout(content, options = {}) {
     });
   }
 
+  initFloatingTickets(content, {
+    hideFloatingTickets: Boolean(options.hideFloatingTickets),
+  });
+
   hydrateBindings(content);
 }
 
@@ -366,6 +371,7 @@ function setupMobileMenu() {
     menuEl.hidden = false;
     requestAnimationFrame(() => menuEl.classList.add('is-open'));
     openBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('is-mobile-menu-open');
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', handleKeydown);
     closeBtn.focus();
@@ -375,6 +381,7 @@ function setupMobileMenu() {
     menuEl.classList.remove('is-open');
     menuEl.hidden = true;
     openBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('is-mobile-menu-open');
     document.body.style.overflow = '';
     document.removeEventListener('keydown', handleKeydown);
     openBtn.focus();

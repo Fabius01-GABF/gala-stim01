@@ -21,9 +21,22 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
 <body id="top">
+  <div class="page-loader" id="page-loader" aria-hidden="true" hidden>
+    <div class="page-loader__mark">STIM 1.0</div>
+    <div class="page-loader__bar">
+      <div class="page-loader__fill"></div>
+    </div>
+  </div>
+
   <div id="site-header-slot"></div>
+
+  <div class="marquee-bar" aria-label="Annonce du gala">
+    <div class="marquee-bar__track" id="marquee-track"></div>
+  </div>
 
   <main id="contenu" tabindex="-1">
     <div id="content-load-error" class="container" hidden>
@@ -32,66 +45,342 @@
       </div>
     </div>
 
-    <section class="hero-shell motif-filigrane" aria-labelledby="hero-title">
-      <div class="container hero-shell__grid">
+    <!-- 00 · Héros -->
+    <section class="hero motif-filigrane" aria-labelledby="hero-title">
+      <div class="container hero__grid">
         <div>
-          <p class="hero-shell__kicker" data-content="heros.surTitre"></p>
-          <h1 class="hero-shell__title" id="hero-title">
+          <p class="hero__kicker" data-content="heros.surTitre"></p>
+          <h1 class="hero__title" id="hero-title">
             <span data-content="heros.titreAvant"></span>
-            <span class="hero-shell__title-row">
+            <span class="hero__title-middle">
               <span class="text-gold-gradient" data-content="heros.titreOr"></span>
               <span class="tag--edition" data-content="heros.etiquetteEdition"></span>
             </span>
             <span data-content="heros.titreApres"></span>
           </h1>
-          <p class="hero-shell__signature script-accent" data-content="heros.accroche"></p>
+          <p class="hero__signature script-accent" data-content="heros.accroche"></p>
+
+          <div class="hero__meta-row">
+            <div id="hero-date-badge"></div>
+            <div class="hero__meta-details">
+              <p class="script-accent hero__lieu-script" data-content="evenement.lieu.valeur"></p>
+              <span class="tag tag--confirme">
+                <span class="tag__dot" aria-hidden="true"></span>
+                <span data-content="evenement.dressCode.titre"></span>
+              </span>
+              <span class="text-muted" data-content="evenement.heure.valeur"></span>
+            </div>
+          </div>
+
+          <div class="countdown" id="hero-countdown" aria-label="Compte à rebours avant le gala">
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="days">--</span>
+              <span class="countdown__label" data-content="heros.compteARebours.jours">Jours</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="hours">--</span>
+              <span class="countdown__label" data-content="heros.compteARebours.heures">Heures</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="minutes">--</span>
+              <span class="countdown__label" data-content="heros.compteARebours.minutes">Minutes</span>
+            </div>
+            <div class="countdown__unit">
+              <span class="countdown__value" data-unit="seconds">--</span>
+              <span class="countdown__label" data-content="heros.compteARebours.secondes">Secondes</span>
+            </div>
+          </div>
+          <p class="countdown__status" id="hero-countdown-status" role="status" hidden></p>
+
           <div class="btn-group">
             <a class="btn btn--primary" href="billetterie.html" data-content="heros.boutonPrincipal"></a>
             <a class="btn btn--secondary" href="jy-serai.html" data-content="heros.boutonSecondaire"></a>
-            <a class="btn btn--ghost" href="guide-composants.html">Guide des composants (Phase 1)</a>
           </div>
         </div>
 
-        <div class="hero-shell__aside">
-          <div id="home-date-badge"></div>
-          <p class="script-accent text-gold" data-content="evenement.lieu.valeur"></p>
-          <span class="tag tag--bientot" data-content="evenement.dressCode.titre"></span>
+        <div class="hero__visual-wrap">
+          <div class="hero__visual-frame">
+            <img
+              id="hero-portrait-img"
+              class="hero__portrait"
+              src="assets/webp/hero-portrait-480.webp"
+              width="480"
+              height="642"
+              fetchpriority="high"
+              decoding="async"
+              alt="Tenue traditionnelle officielle du Gala de Confraternité des STIM"
+            />
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Navigation par ancres numérotées -->
+    <nav class="anchor-rail" aria-label="Sections de la page d’accueil">
+      <div class="container">
+        <div class="anchor-rail__list">
+          <a class="anchor-rail__link" href="#a-propos"><span class="anchor-rail__num">01</span><span>À propos</span></a>
+          <a class="anchor-rail__link" href="#programme"><span class="anchor-rail__num">02</span><span>Programme</span></a>
+          <a class="anchor-rail__link" href="#pass"><span class="anchor-rail__num">03</span><span>Pass</span></a>
+          <a class="anchor-rail__link" href="#dress-code"><span class="anchor-rail__num">04</span><span>Dress code</span></a>
+          <a class="anchor-rail__link" href="#jy-serai"><span class="anchor-rail__num">05</span><span>J’y serai</span></a>
+          <a class="anchor-rail__link" href="#comite"><span class="anchor-rail__num">06</span><span>Comité</span></a>
+          <a class="anchor-rail__link" href="#sponsors"><span class="anchor-rail__num">07</span><span>Sponsors</span></a>
+          <a class="anchor-rail__link" href="#faq"><span class="anchor-rail__num">08</span><span>FAQ</span></a>
+          <a class="anchor-rail__link" href="#contact"><span class="anchor-rail__num">09</span><span>Contact</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Bandeau des informations clés -->
     <section class="section" aria-labelledby="infos-cles-titre">
       <div class="container">
         <header class="section-header">
           <span class="section-header__eyebrow" data-content="meta.edition"></span>
-          <h2 class="section-header__title" id="infos-cles-titre">Informations établies</h2>
-          <p class="section-header__desc" data-content="aPropos.ouverture"></p>
+          <h2 class="section-header__title" id="infos-cles-titre">Informations clés</h2>
         </header>
         <div class="grid grid--4" id="home-infos-cles"></div>
       </div>
     </section>
 
-    <section class="section section--alt" aria-labelledby="pass-apercu-titre">
+    <!-- 01 · Manifeste dépliable (À propos court) -->
+    <section class="section section--alt" id="a-propos" aria-labelledby="manifeste-titre">
       <div class="container">
         <header class="section-header">
-          <span class="section-header__eyebrow">Billetterie</span>
-          <h2 class="section-header__title" id="pass-apercu-titre" data-content="billetterie.titre"></h2>
+          <span class="section-header__eyebrow">01 · À propos</span>
+          <h2 class="section-header__title" id="manifeste-titre" data-content="aPropos.titre"></h2>
+        </header>
+        <div class="manifesto-box">
+          <p class="manifesto-box__lead prose" data-content="aPropos.ouverture"></p>
+          <div class="btn-group">
+            <button
+              type="button"
+              class="btn btn--secondary btn--sm"
+              id="manifesto-toggle"
+              aria-expanded="false"
+              aria-controls="manifesto-extra"
+            ></button>
+            <a class="btn btn--ghost btn--sm" href="a-propos.html">Lire la page À propos</a>
+          </div>
+          <div class="manifesto-box__extra" id="manifesto-extra" hidden></div>
+          <div class="organizers-strip">
+            <span class="organizers-strip__label" data-content="meta.organisateurs"></span>
+            <div class="site-footer__logos" id="manifesto-schools"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Programme et invités en révélation progressive -->
+    <section class="section" id="programme" aria-labelledby="programme-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">02 · Programme et invités</span>
+          <h2 class="section-header__title" id="programme-titre" data-content="programme.titre"></h2>
+          <p class="section-header__desc" data-content="programme.sousTitre"></p>
+        </header>
+
+        <article class="card card--a-venir">
+          <div class="card__header">
+            <h3 class="card__title" data-content="programme.carteAttenteTitre"></h3>
+            <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge"></span></span>
+          </div>
+          <p class="card__body" data-content="programme.carteAttenteTexte"></p>
+          <div class="card__footer">
+            <a class="btn btn--secondary btn--sm" href="programme.html">Page Programme complète</a>
+            <a class="btn btn--ghost btn--sm" href="#contact">M’alerter dès publication</a>
+          </div>
+        </article>
+
+        <div class="grid grid--3" id="home-programme-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03 · Aperçu des pass -->
+    <section class="section section--alt" id="pass" aria-labelledby="pass-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">03 · Billetterie</span>
+          <h2 class="section-header__title" id="pass-titre" data-content="billetterie.titre"></h2>
           <p class="section-header__desc" data-content="billetterie.sousTitre"></p>
         </header>
         <div class="grid grid--3" id="home-passes-grid"></div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="statuts-titre">
+    <!-- 04 · Dress code court -->
+    <section class="section" id="dress-code" aria-labelledby="dress-code-titre">
+      <div class="container">
+        <div class="card card--featured">
+          <div class="card__header">
+            <span class="section-header__eyebrow">04 · Tenue de soirée</span>
+            <span class="tag tag--confirme"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.confirme.badge"></span></span>
+          </div>
+          <h2 class="section-header__title" id="dress-code-titre" data-content="dressCode.titre"></h2>
+          <p class="card__body prose" data-content="dressCode.description"></p>
+          <ul class="list-reset ticket__inclusions" id="home-dress-points"></ul>
+          <div class="btn-group">
+            <a class="btn btn--secondary" href="dress-code.html" data-content="dressCode.boutonGuide"></a>
+            <a class="btn btn--ghost" href="jy-serai.html" data-content="dressCode.boutonJySerai"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Aperçu J'y serai -->
+    <section class="section section--alt" id="jy-serai" aria-labelledby="jyserai-titre">
+      <div class="container split-feature">
+        <div class="poster-frame">
+          <img id="home-jyserai-img" src="assets/webp/j-y-serai-600.webp" width="600" height="600" loading="lazy" alt="Modèle d’affiche J’y serai" />
+        </div>
+        <div>
+          <header class="section-header">
+            <span class="section-header__eyebrow">05 · Générateur d’affiche</span>
+            <h2 class="section-header__title" id="jyserai-titre" data-content="jySerai.titre"></h2>
+            <p class="section-header__desc" data-content="jySerai.accroche"></p>
+          </header>
+          <ol class="list-reset step-list" id="home-jyserai-steps"></ol>
+          <p class="text-muted" data-content="jySerai.confidentialiteNote"></p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="jy-serai.html" data-content="heros.boutonSecondaire"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Comité d'organisation -->
+    <section class="section" id="comite" aria-labelledby="comite-titre">
       <div class="container">
         <header class="section-header">
-          <span class="section-header__eyebrow">Transparence</span>
-          <h2 class="section-header__title" id="statuts-titre">État des rubriques et confirmations</h2>
-          <p class="section-header__desc">
-            Toutes les données variables sont lues depuis content.json. Les éléments non encore validés affichent un état «&nbsp;à venir&nbsp;».
-          </p>
+          <span class="section-header__eyebrow">06 · Organisation</span>
+          <h2 class="section-header__title" id="comite-titre" data-content="comite.titre"></h2>
+          <p class="section-header__desc" data-content="comite.sousTitre"></p>
         </header>
-        <div class="grid grid--2" id="home-statuts-grid"></div>
+
+        <article class="card card--a-venir">
+          <div class="card__header">
+            <h3 class="card__title" data-content="comite.etatVideTitre"></h3>
+            <div id="home-comite-status"></div>
+          </div>
+          <p class="card__body" data-content="comite.etatVideTexte"></p>
+          <div class="poles-list" id="home-comite-poles" aria-label="Pôles du comité"></div>
+          <div class="card__footer">
+            <a class="btn btn--secondary btn--sm" href="comite.html">Voir l’organigramme</a>
+            <a class="btn btn--ghost btn--sm" href="etablissements.html">Découvrir les établissements</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 07 · Sponsors et partenaires -->
+    <section class="section section--alt" id="sponsors" aria-labelledby="sponsors-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">07 · Partenaires</span>
+          <h2 class="section-header__title" id="sponsors-titre" data-content="sponsors.titre"></h2>
+          <p class="section-header__desc" data-content="sponsors.appelPitch"></p>
+        </header>
+
+        <article class="card card--featured" id="home-feua-card"></article>
+
+        <div class="sponsor-marquee" aria-label="Espaces sponsors et partenaires">
+          <div class="sponsor-marquee__track" id="home-sponsors-marquee"></div>
+        </div>
+
+        <div class="split-feature">
+          <div class="poster-frame">
+            <img id="home-sponsors-call-img" src="assets/webp/call-sponsors-600.webp" width="600" height="600" loading="lazy" alt="Appel aux partenaires et sponsoring" />
+          </div>
+          <div class="card">
+            <h3 class="card__title">Appel aux partenaires et sponsoring</h3>
+            <p class="card__body" data-content="sponsors.appelPitch"></p>
+            <div class="btn-group">
+              <a class="btn btn--primary" href="sponsors.html#devenir-partenaire" data-content="sponsors.boutonDevenirPartenaire"></a>
+              <a class="btn btn--secondary" href="sponsors.html" data-content="sponsors.dossierSponsoring.label"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · FAQ courte -->
+    <section class="section" id="faq" aria-labelledby="faq-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">08 · Questions fréquentes</span>
+          <h2 class="section-header__title" id="faq-titre" data-content="faq.titre"></h2>
+        </header>
+        <div id="home-faq-accordion"></div>
+        <div class="btn-group">
+          <a class="btn btn--secondary" href="faq.html">Voir toutes les questions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Contact -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">09 · Contact</span>
+          <h2 class="section-header__title" id="contact-titre" data-content="contact.titre"></h2>
+          <p class="section-header__desc" data-content="contact.sousTitre"></p>
+        </header>
+
+        <div class="grid grid--sidebar">
+          <form class="card form" id="home-contact-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="home-contact-nom">
+                Nom complet<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input class="input" id="home-contact-nom" name="nom" type="text" required placeholder="Votre prénom et nom" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="home-contact-coord">
+                E-mail ou numéro WhatsApp<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input class="input" id="home-contact-coord" name="contact" type="text" data-validate="contact" required placeholder="+229 01 62 38 24 49 ou nom@exemple.bj" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="home-contact-sujet">Sujet</label>
+              <select class="select" id="home-contact-sujet" name="sujet"></select>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="home-contact-message">
+                Message<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <textarea class="textarea" id="home-contact-message" name="message" required placeholder="Votre message au comité d’organisation"></textarea>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--trap" aria-hidden="true">
+              <label for="home-contact-trap">Champ de vérification</label>
+              <input id="home-contact-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn--primary">Envoyer mon message</button>
+            </div>
+            <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <aside class="card">
+            <h3 class="card__title">Ligne directe du comité</h3>
+            <p class="card__body" data-content="evenement.contact.horairesReponse"></p>
+            <div class="btn-group">
+              <a class="btn btn--secondary btn--full" data-content-href="evenement.contact.telephoneHref" href="tel:+2290162382449">
+                <span data-content="evenement.contact.telephone">+229 01 62 38 24 49</span>
+              </a>
+              <a class="btn btn--ghost btn--full" id="home-whatsapp-btn" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer" data-content="contact.boutonWhatsapp"></a>
+            </div>
+            <p class="card__body" data-content="evenement.contact.email"></p>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -108,8 +397,34 @@
     </noscript>
   </main>
 
+  <!-- Dialogue de détail pour la révélation progressive du programme et des invités -->
+  <div class="dialog-backdrop" id="reveal-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="reveal-dialog-title" hidden>
+    <div class="dialog">
+      <div class="dialog__header">
+        <div>
+          <div id="reveal-dialog-status"></div>
+          <h2 class="dialog__title" id="reveal-dialog-title"></h2>
+        </div>
+        <button type="button" class="dialog__close" data-dialog-close aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        <p class="text-gold" id="reveal-dialog-schedule"></p>
+        <p id="reveal-dialog-body"></p>
+      </div>
+      <div class="dialog__footer">
+        <button type="button" class="btn btn--ghost" data-dialog-close>Fermer</button>
+        <a class="btn btn--primary" href="programme.html">Voir la page Programme</a>
+      </div>
+    </div>
+  </div>
+
   <div id="site-footer-slot"></div>
 
-  <script type="module" src="js/home-phase1.js"></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>

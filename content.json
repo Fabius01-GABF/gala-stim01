@@ -116,7 +116,10 @@
       "termine": "Merci d’être venus"
     },
     "visuel": {
-      "src": "assets/images/hero-portrait.png",
+      "src": "assets/webp/hero-portrait-800.webp",
+      "srcset": "assets/webp/hero-portrait-480.webp 480w, assets/webp/hero-portrait-800.webp 800w",
+      "sizes": "(max-width: 767px) 300px, 430px",
+      "fallback": "assets/images/hero-portrait.png",
       "alt": "Jeune femme souriante en tenue traditionnelle rose ornée de motifs cachemire, tenant un tambour traditionnel, sur l’affiche officielle du Gala de Confraternité des STIM"
     }
   },
@@ -167,6 +170,8 @@
       "Autour d’une soirée en tenue traditionnelle, les délégations des différents campus partagent un moment de rencontre, de culture et de réseau."
     ],
     "citationComite": "«\u00A0Unis par les sciences, portés par la fraternité.\u00A0»",
+    "boutonDeplier": "En savoir plus",
+    "boutonReplier": "Réduire le manifeste",
     "chiffresStatut": "a_venir",
     "chiffresMessage": "Les chiffres de jauge et de délégations seront publiés après validation finale du comité."
   },
@@ -251,23 +256,109 @@
   "programme": {
     "statut": "a_venir",
     "titre": "Programme de la journée et de la soirée",
+    "sousTitre": "Les temps forts du gala se dévoilent progressivement. Cliquez sur une carte pour voir les informations disponibles.",
     "carteAttenteTitre": "Programme en cours de finalisation",
     "carteAttenteTexte": "Les créneaux horaires officiels, les intervenants et les temps forts validés seront publiés ici dès confirmation par le pôle programme.",
     "noteAffiche": "Un avant-projet visuel figure dans les supports de communication en attente de validation définitive par le comité.",
     "tempsForts": [
-      { "id": "accueil", "label": "Accueil", "statut": "bientot" },
-      { "id": "ceremonie", "label": "Cérémonie", "statut": "bientot" },
-      { "id": "diner", "label": "Dîner", "statut": "bientot" },
-      { "id": "spectacle", "label": "Spectacle", "statut": "bientot" },
-      { "id": "bal", "label": "Bal", "statut": "bientot" }
+      {
+        "id": "accueil",
+        "categorie": "Temps fort",
+        "label": "Accueil et installation",
+        "statut": "bientot",
+        "horaire": "Heure à confirmer",
+        "detail": "Contrôle des tickets numériques à l’entrée, accueil protocolaire des délégations des établissements STIM et installation en salle."
+      },
+      {
+        "id": "ceremonie",
+        "categorie": "Temps fort",
+        "label": "Cérémonie officielle",
+        "statut": "bientot",
+        "horaire": "Heure à confirmer",
+        "detail": "Prises de parole des représentants des Bureaux de Sections Fédérales d’Entités, des établissements et distinctions académiques à confirmer."
+      },
+      {
+        "id": "diner",
+        "categorie": "Temps fort",
+        "label": "Dîner de confraternité",
+        "statut": "bientot",
+        "horaire": "Heure à confirmer",
+        "detail": "Partage convivial autour du dîner de gala réunissant étudiants, anciens, enseignants et partenaires."
+      },
+      {
+        "id": "spectacle",
+        "categorie": "Temps fort",
+        "label": "Prestations et scène",
+        "statut": "bientot",
+        "horaire": "Heure à confirmer",
+        "detail": "Animations artistiques, culturelle et moments de scène dont la programmation exacte est en cours de confirmation."
+      },
+      {
+        "id": "bal",
+        "categorie": "Temps fort",
+        "label": "Soirée dansante",
+        "statut": "bientot",
+        "horaire": "Heure à confirmer",
+        "detail": "Ouverture du bal et clôture festive de la première édition du Gala de Confraternité des STIM."
+      }
+    ],
+    "invites": [
+      {
+        "id": "invites-honneur",
+        "categorie": "Invités",
+        "label": "Invités d’honneur et représentants",
+        "statut": "bientot",
+        "horaire": "Annonce prochaine",
+        "detail": "Les noms des invités officiels et représentants des écoles seront publiés ici après confirmation."
+      },
+      {
+        "id": "artistes-scene",
+        "categorie": "Scène",
+        "label": "Artistes et prestations attendues",
+        "statut": "bientot",
+        "horaire": "Annonce prochaine",
+        "detail": "La programmation artistique validée par le comité sera révélée progressivement sur cette carte."
+      }
     ],
     "creneaux": []
+  },
+  "dressCode": {
+    "statut": "confirme",
+    "titre": "Dress code\u00A0: traditionnel",
+    "sousTitre": "Une soirée placée sous le signe des savoir-faire textiles et des tenues culturelles béninoises.",
+    "description": "Pagnes tissés, wax, bazin et tenues de cérémonie : valorise les créateurs locaux et prépare ton portrait pour l’affiche «\u00A0J’y serai\u00A0».",
+    "points": [
+      "Tenue traditionnelle soignée recommandée pour toutes et tous",
+      "Mise en valeur des artisans et créateurs béninois",
+      "Accessoires et coiffes traditionnels bienvenus"
+    ],
+    "boutonGuide": "Voir les conseils dress code",
+    "boutonJySerai": "Créer mon affiche"
   },
   "jySerai": {
     "statut": "confirme",
     "titre": "Crée ton affiche «\u00A0J’y serai\u00A0»",
     "accroche": "Ajoute ta photo, écris ton nom, télécharge ton affiche et partage-la\u00A0: montre à tous que tu y seras.",
     "confidentialiteNote": "Traitement 100\u00A0% local dans ton navigateur. Aucune photo n’est envoyée à un serveur.",
+    "visuelPreview": "assets/webp/j-y-serai-600.webp",
+    "visuelPreviewAlt": "Modèle carré de l’affiche J’y serai du Gala de Confraternité des STIM avec zone dédiée à la photo et bandeau de nom doré",
+    "etapes": [
+      {
+        "numero": "01",
+        "titre": "Importe ta photo",
+        "texte": "Choisis un portrait depuis ton téléphone ou ton ordinateur (JPG, PNG ou WebP)."
+      },
+      {
+        "numero": "02",
+        "titre": "Cadre et écris ton nom",
+        "texte": "Zoome, déplace ton portrait et saisis ton nom dans le bandeau doré."
+      },
+      {
+        "numero": "03",
+        "titre": "Télécharge et partage",
+        "texte": "Exporte ton affiche PNG 1080 sur 1080 px et partage-la avec #GalaSTIM1."
+      }
+    ],
     "conseils": [
       "Visage centré et bien éclairé de face",
       "Fond relativement uni pour un rendu net",
@@ -384,7 +475,31 @@
         "remarque": "Logo présent sur l’affiche principale ; fiche officielle et niveau de partenariat à confirmer par le pôle sponsoring."
       }
     ],
-    "visuelAppel": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg"
+    "visuelAppel": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg",
+    "visuelAppelPreview": "assets/webp/call-sponsors-600.webp",
+    "visuelAppelAlt": "Affiche officielle Appel aux partenaires et sponsoring du Gala de Confraternité des STIM, le 19 décembre 2026",
+    "boutonDevenirPartenaire": "Devenir partenaire"
+  },
+  "contact": {
+    "titre": "Contact et renseignements",
+    "sousTitre": "Une question sur les pass, le dress code ou un partenariat\u00A0? Écris-nous directement ou joins l’équipe d’organisation.",
+    "boutonWhatsapp": "Écrire sur WhatsApp",
+    "messageWhatsappPrefill": "Bonjour, je souhaite obtenir des renseignements sur le Gala de Confraternité des STIM (Édition 1.0).",
+    "sujets": [
+      "Billetterie et pass",
+      "Lieu et programme",
+      "Sponsoring et partenariat",
+      "Presse et médias",
+      "Autre question"
+    ]
+  },
+  "ticketsFlottants": {
+    "pastille": "Pass à partir de 6 000 F",
+    "titre": "Les trois pass du gala",
+    "sousTitre": "Sélectionne une formule pour ouvrir l’achat directement avec ce pass.",
+    "boutonMobile": "Pass dès 6 000 F",
+    "actionChoisir": "Choisir",
+    "fermer": "Fermer la fenêtre des pass"
   },
   "faq": {
     "statut": "confirme",

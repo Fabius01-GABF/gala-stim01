@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Composant Tickets Flottants (Ordinateur & Mobile)
+   Présent sur toutes les pages sauf billetterie.html
+   ========================================================================== */
+
+@keyframes ft-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Masquage automatique si menu mobile ouvert ou champ de formulaire actif */
+body.is-mobile-menu-open .ft-root,
+body.is-form-focused .ft-root {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ft-root {
+  transition: opacity var(--duree-rapide) var(--courbe), visibility var(--duree-rapide);
+}
+
+/* --------------------------------------------------------------------------
+   Version ordinateur (>= 960 px) : panneau ancré en bas à droite
+   -------------------------------------------------------------------------- */
+
+.ft-desktop {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .ft-desktop {
+    position: fixed;
+    right: var(--espace-5);
+    bottom: var(--espace-5);
+    z-index: var(--z-flottant);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--espace-3);
+  }
+}
+
+.ft-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-3);
+  min-height: 52px;
+  padding: 0.55rem 1rem 0.55rem 0.75rem;
+  border-radius: var(--rayon-pill);
+  border: 1.5px solid var(--or);
+  background-color: rgba(30, 8, 4, 0.96);
+  color: var(--blanc);
+  font-weight: 700;
+  font-size: var(--texte-sm);
+  cursor: pointer;
+  animation: ft-float 6s ease-in-out infinite;
+  transition:
+    border-color var(--duree-rapide) var(--courbe),
+    background-color var(--duree-rapide) var(--courbe);
+}
+
+.ft-trigger:hover,
+.ft-trigger[aria-expanded="true"] {
+  border-color: var(--or-clair);
+  background-color: var(--brun);
+  animation-play-state: paused;
+}
+
+/* Mini éventail de trois tickets dans la pastille */
+.ft-mini-fan {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.ft-mini-ticket {
+  width: 18px;
+  height: 26px;
+  border-radius: 3px;
+  border: 1.5px solid var(--bordeaux);
+  margin-left: -6px;
+}
+
+.ft-mini-ticket:first-child {
+  margin-left: 0;
+  background-color: var(--pass-simple);
+  transform: rotate(-8deg);
+}
+
+.ft-mini-ticket:nth-child(2) {
+  background-color: var(--pass-binome);
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.ft-mini-ticket:nth-child(3) {
+  background-color: var(--pass-groupe);
+  transform: rotate(8deg);
+}
+
+.ft-trigger__label {
+  color: var(--or-clair);
+}
+
+/* Panneau déployé ordinateur */
+.ft-popover {
+  width: 360px;
+  max-width: calc(100vw - 2rem);
+  padding: var(--espace-4);
+  border-radius: var(--rayon);
+  border: 1.5px solid var(--or);
+  background-color: var(--brun);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.ft-popover[hidden] {
+  display: none;
+}
+
+.ft-popover__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-2);
+}
+
+.ft-popover__title {
+  margin: 0;
+  font-size: var(--texte-md);
+  color: var(--blanc);
+}
+
+.ft-popover__sub {
+  margin: 0.2rem 0 0;
+  font-size: var(--texte-xs);
+  color: var(--beige);
+}
+
+.ft-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cible-min);
+  height: var(--cible-min);
+  border-radius: var(--rayon-sm);
+  border: 1px solid var(--filet);
+  background-color: var(--bordeaux);
+  color: var(--blanc);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ft-close-btn:hover {
+  border-color: var(--or);
+  color: var(--or-clair);
+}
+
+.ft-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+.ft-ticket-row {
+  --row-accent: var(--pass-simple);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding: 0.7rem var(--espace-3);
+  border-radius: var(--rayon-sm);
+  border: 1.5px solid var(--row-accent);
+  background-color: var(--bordeaux);
+  transition: transform var(--duree-rapide) var(--courbe), background-color var(--duree-rapide);
+}
+
+.ft-ticket-row:hover {
+  transform: translateX(-2px);
+  background-color: rgba(90, 42, 23, 0.35);
+}
+
+.ft-ticket-row--simple {
+  --row-accent: var(--pass-simple);
+}
+
+.ft-ticket-row--binome {
+  --row-accent: var(--pass-binome);
+}
+
+.ft-ticket-row--groupe {
+  --row-accent: var(--pass-groupe);
+}
+
+.ft-ticket-row__left {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  min-width: 0;
+}
+
+.ft-ticket-row__swatch {
+  width: 6px;
+  height: 36px;
+  border-radius: 999px;
+  background-color: var(--row-accent);
+  flex-shrink: 0;
+}
+
+.ft-ticket-row__name {
+  display: block;
+  font-size: var(--texte-sm);
+  font-weight: 700;
+  color: var(--blanc);
+}
+
+.ft-ticket-row__price {
+  display: block;
+  font-size: var(--texte-xs);
+  font-weight: 700;
+  color: var(--or-clair);
+}
+
+.ft-ticket-row__perf {
+  width: 1px;
+  align-self: stretch;
+  border-left: 1.5px dashed var(--filet);
+}
+
+/* --------------------------------------------------------------------------
+   Version mobile (< 960 px) : bandeau fixe 56 px + feuille inférieure modale
+   -------------------------------------------------------------------------- */
+
+.ft-mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-flottant);
+  height: 56px;
+  padding-inline: var(--espace-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  background-color: rgba(30, 8, 4, 0.96);
+  border-top: 1.5px solid var(--or);
+}
+
+@media (min-width: 960px) {
+  .ft-mobile-bar {
+    display: none;
+  }
+}
+
+.ft-mobile-bar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  width: 100%;
+  min-height: var(--cible-min);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--blanc);
+  cursor: pointer;
+  text-align: left;
+}
+
+.ft-mobile-bar__info {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-width: 0;
+}
+
+.ft-mobile-bar__text {
+  font-size: var(--texte-sm);
+  font-weight: 700;
+  color: var(--or-clair);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-mobile-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--rayon-sm);
+  background: var(--degrade-or);
+  color: var(--bordeaux);
+  font-size: var(--texte-xs);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Feuille inférieure mobile (dialogue modal accessible) */
+.ft-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialogue);
+  display: flex;
+  align-items: flex-end;
+  background-color: rgba(15, 4, 2, 0.84);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duree-rapide) var(--courbe), visibility var(--duree-rapide);
+}
+
+.ft-sheet-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ft-sheet-backdrop[hidden] {
+  display: none;
+}
+
+.ft-sheet {
+  width: 100%;
+  max-height: 88dvh;
+  overflow-y: auto;
+  border-radius: var(--rayon) var(--rayon) 0 0;
+  border-top: 2px solid var(--or);
+  background-color: var(--brun);
+  padding: var(--espace-3) var(--espace-4) var(--espace-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  transform: translateY(16px);
+  transition: transform var(--duree-normale) var(--courbe);
+}
+
+.ft-sheet-backdrop.is-open .ft-sheet {
+  transform: translateY(0);
+}
+
+.ft-sheet__handle {
+  width: 44px;
+  height: 4px;
+  margin-inline: auto;
+  border-radius: var(--rayon-pill);
+  background-color: var(--filet);
+}
+
+.ft-sheet__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
+/* Espace de dégagement en bas de pied de page sur mobile pour ne rien masquer */
+@media (max-width: 959px) {
+  body.has-floating-tickets .site-footer {
+    padding-bottom: calc(var(--espace-8) + 64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-trigger {
+    animation: none;
+  }
+}
