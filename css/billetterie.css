@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Billetterie, parcours en 3 étapes, vérification et page Merci (Phase 4)
+   ========================================================================== */
+
+/* Stepper 3 étapes */
+.stepper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-5);
+}
+
+@media (min-width: 640px) {
+  .stepper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stepper__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  min-height: 52px;
+  padding: var(--espace-3) var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border: 1.5px solid var(--filet);
+  background-color: var(--brun);
+  color: var(--beige);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepper__btn.is-active {
+  border-color: var(--or-clair);
+  background-color: rgba(245, 166, 35, 0.14);
+  color: var(--blanc);
+}
+
+.stepper__btn.is-done {
+  border-color: var(--pass-groupe);
+  color: var(--succes-texte);
+}
+
+.stepper__num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bordeaux);
+  border: 1px solid var(--or);
+  color: var(--or-clair);
+  font-size: var(--texte-xs);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.stepper__btn.is-active .stepper__num {
+  background: var(--degrade-or);
+  color: var(--bordeaux);
+}
+
+.step-panel[hidden] {
+  display: none;
+}
+
+/* Lignes de sélection à compteurs (- / +) */
+.qty-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.qty-row {
+  --row-color: var(--pass-simple);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding: var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border: 1.5px solid var(--filet);
+  border-left: 5px solid var(--row-color);
+  background-color: var(--bordeaux);
+}
+
+.qty-row--simple {
+  --row-color: var(--pass-simple);
+}
+
+.qty-row--binome {
+  --row-color: var(--pass-binome);
+}
+
+.qty-row--groupe {
+  --row-color: var(--pass-groupe);
+}
+
+.qty-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.qty-row__name {
+  font-weight: 800;
+  font-size: var(--texte-md);
+  color: var(--blanc);
+}
+
+.qty-row__meta {
+  font-size: var(--texte-xs);
+  color: var(--beige);
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+.counter__btn {
+  width: var(--cible-min);
+  height: var(--cible-min);
+  border-radius: var(--rayon-sm);
+  border: 1.5px solid var(--filet);
+  background-color: var(--brun);
+  color: var(--blanc);
+  font-size: var(--texte-lg);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.counter__btn:hover:not(:disabled) {
+  border-color: var(--or);
+  color: var(--or-clair);
+}
+
+.counter__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.counter__value {
+  min-width: 2.2rem;
+  text-align: center;
+  font-size: var(--texte-lg);
+  font-weight: 800;
+  color: var(--or-clair);
+  font-variant-numeric: tabular-nums;
+}
+
+.order-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  padding: var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border: 1px solid var(--or);
+  background-color: rgba(245, 166, 35, 0.08);
+}
+
+.order-summary-bar__total {
+  font-size: var(--texte-xl);
+  font-weight: 800;
+  color: var(--or-clair);
+}
+
+/* Formulaire complémentaire Pass groupe */
+.group-box {
+  padding: var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border: 1.5px dashed var(--pass-groupe);
+  background-color: rgba(91, 211, 58, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.group-box[hidden] {
+  display: none;
+}
+
+.group-member-row {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+/* Moyens de paiement */
+.pay-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-3);
+}
+
+@media (min-width: 640px) {
+  .pay-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pay-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 76px;
+  padding: var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border: 1.5px solid var(--filet);
+  background-color: var(--bordeaux);
+  cursor: pointer;
+}
+
+.pay-option:has(input:checked) {
+  border-color: var(--or-clair);
+  background-color: rgba(245, 166, 35, 0.12);
+}
+
+.pay-option__head {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-weight: 700;
+  color: var(--blanc);
+}
+
+.pay-option__head input {
+  accent-color: var(--or);
+  width: 18px;
+  height: 18px;
+}
+
+.pay-option__sub {
+  font-size: var(--texte-xs);
+  color: var(--beige);
+  padding-left: 1.6rem;
+}
+
+/* Ticket numérique (page Merci) */
+.digital-ticket {
+  --dt-accent: var(--pass-simple);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-4);
+  padding: var(--espace-5);
+  border-radius: var(--rayon);
+  border: 2px solid var(--dt-accent);
+  background-color: var(--brun);
+}
+
+@media (min-width: 768px) {
+  .digital-ticket {
+    grid-template-columns: minmax(0, 1.35fr) 180px;
+    align-items: center;
+  }
+}
+
+.digital-ticket--simple {
+  --dt-accent: var(--pass-simple);
+}
+
+.digital-ticket--binome {
+  --dt-accent: var(--pass-binome);
+}
+
+.digital-ticket--groupe {
+  --dt-accent: var(--pass-groupe);
+}
+
+.digital-ticket__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--texte-lg);
+  font-weight: 800;
+  color: var(--or-clair);
+  letter-spacing: 0.04em;
+}
+
+.digital-ticket__qr {
+  width: 168px;
+  height: 168px;
+  padding: 6px;
+  border-radius: var(--rayon-sm);
+  background-color: var(--blanc);
+  border: 2px solid var(--dt-accent);
+  margin-inline: auto;
+}
+
+.digital-ticket__qr svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Impression du ticket numérique sur la page Merci */
+@media print {
+  body {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  .site-header,
+  .mobile-menu,
+  .breadcrumb,
+  .site-footer,
+  .ft-root,
+  .no-print {
+    display: none !important;
+  }
+
+  .page-offset {
+    padding-top: 0;
+  }
+
+  .digital-ticket {
+    break-inside: avoid;
+    background-color: #FFFFFF;
+    color: #000000;
+    border-color: #000000;
+  }
+
+  .digital-ticket * {
+    color: #000000 !important;
+  }
+}

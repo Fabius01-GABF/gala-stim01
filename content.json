@@ -362,8 +362,16 @@
     "conseils": [
       "Visage centré et bien éclairé de face",
       "Fond relativement uni pour un rendu net",
-      "Formats acceptés\u00A0: JPG, PNG ou WebP"
-    ]
+      "Formats acceptés\u00A0: JPG, PNG ou WebP (jusqu’à 15 Mo, réduction automatique des photos haute définition)"
+    ],
+    "messagePartage": "Devines quoi\u00A0? J’y serai\u00A0! Gala de Confraternité des STIM, Édition 1.0 — samedi 19 décembre 2026. Dress code\u00A0: traditionnel. #GalaSTIM1",
+    "erreurs": {
+      "formatInvalide": "Format non pris en charge. Choisis une image JPG, PNG ou WebP.",
+      "fichierTropLourd": "Cette image dépasse 15 Mo. Choisis une photo plus légère.",
+      "imageCorrompue": "Impossible de lire cette image. Le fichier semble endommagé ou incomplet.",
+      "aucunePhoto": "Importe d’abord une photo avant de télécharger ton affiche.",
+      "modeleIndisponible": "Le modèle d’affiche n’a pas pu être chargé. Vérifie ta connexion puis recharge la page."
+    }
   },
   "comite": {
     "statut": "a_venir",

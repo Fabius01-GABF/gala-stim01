@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Générateur J’y serai — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta
+    name="description"
+    content="Crée gratuitement ton affiche personnalisée « J’y serai » pour le Gala de Confraternité des STIM du 19 décembre 2026. Traitement 100 % local dans ton navigateur."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/jy-serai.css" />
+</head>
+<body id="top">
+  <div id="site-header-slot"></div>
+
+  <main id="contenu" tabindex="-1">
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="jySerai.titre">Crée ton affiche «&nbsp;J’y serai&nbsp;»</h1>
+        <p class="page-hero__lead" data-content="jySerai.accroche"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="notice notice--error" id="gen-error-box" role="alert" hidden style="margin-bottom: var(--espace-4);">
+          <span></span>
+        </div>
+        <div class="notice notice--success" id="gen-status-box" role="status" aria-live="polite" hidden style="margin-bottom: var(--espace-4);">
+          <span></span>
+        </div>
+
+        <div class="gen-workspace">
+          <!-- Aperçu interactif sur canvas -->
+          <div class="gen-preview-col">
+            <div class="gen-canvas-wrap" id="gen-canvas-wrap">
+              <div class="gen-canvas-frame">
+                <canvas
+                  id="gen-canvas"
+                  class="gen-canvas"
+                  width="1080"
+                  height="1080"
+                  aria-label="Aperçu en direct de ton affiche J’y serai"
+                ></canvas>
+              </div>
+              <p class="gen-canvas-hint" id="gen-canvas-hint">
+                Importe une photo à l’étape 01 pour la voir apparaître dans le cadre de l’affiche.
+              </p>
+            </div>
+
+            <div class="gen-longpress-box" id="gen-longpress-box" hidden>
+              <p class="field__label" style="margin: 0;">
+                Repli mobile : appuie longuement sur l’image ci-dessous pour l’enregistrer dans ta galerie
+              </p>
+              <img id="gen-longpress-img" class="gen-longpress-img" alt="Ton affiche J’y serai prête à enregistrer" />
+            </div>
+
+            <div class="notice">
+              <span>Traitement 100&nbsp;% local dans ton navigateur : aucune photo n’est envoyée à un serveur.</span>
+            </div>
+          </div>
+
+          <!-- Contrôles en 3 étapes -->
+          <div class="gen-controls-col">
+            <!-- Étape 01 : Import photo -->
+            <section class="gen-step" aria-labelledby="step1-title">
+              <div class="gen-step__head">
+                <span class="gen-step__num">01</span>
+                <h2 class="gen-step__title" id="step1-title">Importer ta photo</h2>
+              </div>
+
+              <label class="gen-dropzone" id="gen-dropzone" for="gen-file-input">
+                <input
+                  id="gen-file-input"
+                  class="gen-dropzone__input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                />
+                <span class="gen-dropzone__title">Choisir une photo (galerie ou caméra)</span>
+                <span class="gen-dropzone__sub">Glisser-déposer possible · JPG, PNG ou WebP · 15 Mo maximum</span>
+              </label>
+
+              <p class="field__hint" id="gen-file-status" aria-live="polite" style="margin: 0;"></p>
+            </section>
+
+            <!-- Étape 02 : Cadrage et nom -->
+            <section class="gen-step" aria-labelledby="step2-title">
+              <div class="gen-step__head">
+                <span class="gen-step__num">02</span>
+                <h2 class="gen-step__title" id="step2-title">Cadrer et saisir ton nom</h2>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="gen-name-input">
+                  Ton nom ou surnom sur l’affiche
+                </label>
+                <input
+                  id="gen-name-input"
+                  class="input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Saisis ton nom (jusqu’à 40 caractères)"
+                />
+                <span class="field__hint">
+                  Taille automatique dans le rectangle doré · <span id="gen-name-count">0 / 40</span>
+                </span>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Couleur du nom</span>
+                <div class="gen-segmented" role="group" aria-label="Couleur du nom">
+                  <button type="button" class="gen-seg-btn" id="gen-color-dark" aria-pressed="true">
+                    <span class="gen-color-dot gen-color-dot--dark" aria-hidden="true"></span>
+                    <span>Brun foncé</span>
+                  </button>
+                  <button type="button" class="gen-seg-btn" id="gen-color-light" aria-pressed="false">
+                    <span class="gen-color-dot gen-color-dot--light" aria-hidden="true"></span>
+                    <span>Blanc</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="gen-slider-group">
+                <div class="gen-slider-row">
+                  <label class="gen-slider-label" for="gen-zoom">
+                    <span>Zoom</span>
+                    <span class="gen-slider-val" id="gen-zoom-val">100 %</span>
+                  </label>
+                  <input class="gen-range" id="gen-zoom" type="range" min="100" max="400" value="100" step="1" />
+                </div>
+
+                <div class="gen-slider-row">
+                  <label class="gen-slider-label" for="gen-pan-x">
+                    <span>Déplacement horizontal</span>
+                    <span class="gen-slider-val" id="gen-pan-x-val">0 %</span>
+                  </label>
+                  <input class="gen-range" id="gen-pan-x" type="range" min="-100" max="100" value="0" step="1" />
+                </div>
+
+                <div class="gen-slider-row">
+                  <label class="gen-slider-label" for="gen-pan-y">
+                    <span>Déplacement vertical</span>
+                    <span class="gen-slider-val" id="gen-pan-y-val">0 %</span>
+                  </label>
+                  <input class="gen-range" id="gen-pan-y" type="range" min="-100" max="100" value="0" step="1" />
+                </div>
+              </div>
+
+              <div>
+                <button type="button" class="btn btn--ghost btn--sm" id="gen-reset-btn">
+                  Réinitialiser le cadrage
+                </button>
+              </div>
+            </section>
+
+            <!-- Étape 03 : Format, téléchargement et partage -->
+            <section class="gen-step" aria-labelledby="step3-title">
+              <div class="gen-step__head">
+                <span class="gen-step__num">03</span>
+                <h2 class="gen-step__title" id="step3-title">Télécharger et partager</h2>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Format de sortie PNG</span>
+                <div class="gen-segmented" role="group" aria-label="Format de sortie">
+                  <button type="button" class="gen-seg-btn" id="gen-format-square" aria-pressed="true">
+                    <span>Carré (1080 × 1080)</span>
+                  </button>
+                  <button type="button" class="gen-seg-btn" id="gen-format-story" aria-pressed="false">
+                    <span>Story (1080 × 1920)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="btn-group">
+                <button type="button" class="btn btn--primary btn--full" id="gen-download-btn">
+                  Télécharger mon affiche (PNG)
+                </button>
+                <button type="button" class="btn btn--secondary btn--full" id="gen-share-btn">
+                  Partager avec #GalaSTIM1
+                </button>
+                <button type="button" class="btn btn--ghost btn--full" id="gen-longpress-btn">
+                  Afficher pour enregistrer par appui long (mobile)
+                </button>
+              </div>
+            </section>
+
+            <!-- Conseils photo -->
+            <aside class="card">
+              <h2 class="card__title">Conseils pour un meilleur rendu</h2>
+              <ul class="list-reset ticket__inclusions" id="gen-tips-list"></ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script type="module" src="js/jy-serai.js"></script>
+</body>
+</html>

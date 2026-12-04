@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Contact — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta
+    name="description"
+    content="Contacte le comité d’organisation du Gala de Confraternité des STIM (+229 01 62 38 24 49, WhatsApp), inscris-toi aux alertes ou propose un partenariat."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+</head>
+<body id="top">
+  <div id="site-header-slot"></div>
+
+  <main id="contenu" tabindex="-1">
+    <div id="contact-load-error" class="container" hidden>
+      <div class="notice notice--error" role="alert">
+        <span>Impossible de charger content.json. Ouvrez le site via un serveur HTTP statique.</span>
+      </div>
+    </div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="contact.titre">Contact et renseignements</h1>
+        <p class="page-hero__lead" data-content="contact.sousTitre"></p>
+      </div>
+    </section>
+
+    <!-- Contact principal + ligne directe -->
+    <section class="section" aria-labelledby="contact-form-titre">
+      <div class="container">
+        <div class="grid grid--sidebar">
+          <form class="card form" id="contact-main-form" novalidate>
+            <h2 class="card__title" id="contact-form-titre">Envoyer un message au comité</h2>
+
+            <div class="field">
+              <label class="field__label" for="contact-nom">
+                Nom complet<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input class="input" id="contact-nom" name="nom" type="text" required placeholder="Votre prénom et nom" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-coord">
+                E-mail ou téléphone<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="contact-coord"
+                name="contact"
+                type="text"
+                data-validate="contact"
+                required
+                placeholder="+229 01 62 38 24 49 ou prenom.nom@exemple.bj"
+              />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-sujet">Sujet</label>
+              <select class="select" id="contact-sujet" name="sujet"></select>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contact-msg">
+                Message<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <textarea class="textarea" id="contact-msg" name="message" required placeholder="Précise ta question ou ta demande"></textarea>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field field--trap" aria-hidden="true">
+              <label for="contact-main-trap">Ne pas remplir</label>
+              <input id="contact-main-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn--primary">Envoyer le message</button>
+            </div>
+            <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <aside class="form">
+            <div class="card">
+              <h2 class="card__title">Ligne directe et WhatsApp</h2>
+              <p class="card__body" data-content="evenement.contact.horairesReponse"></p>
+              <div class="btn-group">
+                <a class="btn btn--secondary btn--full" data-content-href="evenement.contact.telephoneHref" href="tel:+2290162382449">
+                  <span data-content="evenement.contact.telephone">+229 01 62 38 24 49</span>
+                </a>
+                <a class="btn btn--ghost btn--full" id="contact-wa-btn" href="https://wa.me/2290162382449" target="_blank" rel="noopener noreferrer" data-content="contact.boutonWhatsapp">
+                  Écrire sur WhatsApp
+                </a>
+              </div>
+              <p class="text-muted" style="margin: 0;" data-content="evenement.contact.email"></p>
+            </div>
+
+            <div class="card card--a-venir">
+              <div class="card__header">
+                <h2 class="card__title">Réseaux sociaux officiels</h2>
+                <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge">À venir</span></span>
+              </div>
+              <p class="card__body">
+                Les liens directs vers Instagram, Facebook, TikTok, YouTube et la chaîne WhatsApp du gala seront publiés dès validation par le pôle communication.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire d'alertes -->
+    <section class="section section--alt" id="alertes" aria-labelledby="alertes-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Annonce du lieu et du programme</span>
+          <h2 class="section-header__title" id="alertes-titre">Être prévenu en premier</h2>
+          <p class="section-header__desc" data-content="evenement.lieu.texteCourt"></p>
+        </header>
+
+        <form class="card form" id="contact-alert-form" novalidate>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="field__label" for="alert-contact">
+                Adresse e-mail ou numéro WhatsApp<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="alert-contact"
+                name="contact"
+                type="text"
+                data-validate="contact"
+                required
+                placeholder="+229 01 XX XX XX XX ou prenom.nom@exemple.bj"
+              />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="alert-etab">Établissement</label>
+              <select class="select" id="alert-etab" name="etablissement">
+                <option value="">Facultatif</option>
+                <option value="ENSTP">ENSTP</option>
+                <option value="ENSGEP">ENSGEP</option>
+                <option value="ENSGMM">ENSGMM</option>
+                <option value="INSPEI">INSPEI (à confirmer)</option>
+                <option value="autre">Autre</option>
+              </select>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-row" for="alert-consent">
+              <input id="alert-consent" name="consentement" type="checkbox" required />
+              <span>J’accepte de recevoir les notifications officielles liées au Gala de Confraternité des STIM.</span>
+            </label>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+
+          <div class="field field--trap" aria-hidden="true">
+            <label for="contact-alert-trap">Ne pas remplir</label>
+            <input id="contact-alert-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn--primary">M’inscrire aux alertes</button>
+          </div>
+          <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Formulaire partenariat / sponsoring -->
+    <section class="section" id="partenariat" aria-labelledby="partenariat-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Sponsoring</span>
+          <h2 class="section-header__title" id="partenariat-titre">Devenir partenaire ou sponsor</h2>
+          <p class="section-header__desc" data-content="sponsors.appelPitch"></p>
+        </header>
+
+        <form class="card form" id="contact-partner-form" novalidate>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="field__label" for="partner-societe">
+                Entreprise ou organisation<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input class="input" id="partner-societe" name="societe" type="text" required placeholder="Nom de votre structure" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="partner-contact">
+                E-mail ou téléphone du responsable<span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="partner-contact"
+                name="contact"
+                type="text"
+                data-validate="contact"
+                required
+                placeholder="contact@entreprise.bj ou +229..."
+              />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="partner-niveau">Niveau de partenariat souhaité</label>
+              <select class="select" id="partner-niveau" name="niveau"></select>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="partner-msg">
+              Message ou proposition<span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <textarea class="textarea" id="partner-msg" name="message" required placeholder="Présentez votre proposition de partenariat ou demandez le dossier de sponsoring"></textarea>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+
+          <div class="field field--trap" aria-hidden="true">
+            <label for="contact-partner-trap">Ne pas remplir</label>
+            <input id="contact-partner-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn--primary">Envoyer la proposition</button>
+          </div>
+          <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Générateur d'affiche « J'y serai » (Phase 3)
+   ========================================================================== */
+
+.gen-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-6);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .gen-workspace {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: var(--espace-8);
+  }
+}
+
+.gen-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+@media (min-width: 960px) {
+  .gen-preview-col {
+    position: sticky;
+    top: 92px;
+  }
+}
+
+.gen-canvas-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: var(--rayon);
+  border: 1.5px solid var(--filet);
+  background-color: var(--brun);
+  padding: var(--espace-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.gen-canvas-wrap.is-dragover {
+  border-color: var(--or-clair);
+  background-color: rgba(90, 42, 23, 0.45);
+}
+
+.gen-canvas-frame {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  justify-content: center;
+}
+
+.gen-canvas {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+  border-radius: var(--rayon-sm);
+  background-color: var(--bordeaux);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.gen-canvas--story {
+  max-width: 340px;
+}
+
+.gen-canvas:active {
+  cursor: grabbing;
+}
+
+.gen-canvas-hint {
+  margin: 0;
+  font-size: var(--texte-xs);
+  color: var(--beige);
+  text-align: center;
+}
+
+/* Panneau de contrôle en trois étapes */
+.gen-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+.gen-step {
+  padding: var(--espace-5);
+  border-radius: var(--rayon);
+  border: 1px solid var(--filet);
+  background-color: var(--brun);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+.gen-step__head {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.gen-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--rayon-sm);
+  background: var(--degrade-or);
+  color: var(--bordeaux);
+  font-size: var(--texte-xs);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.gen-step__title {
+  margin: 0;
+  font-size: var(--texte-lg);
+}
+
+/* Zone d'importation de fichier */
+.gen-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-2);
+  padding: var(--espace-5) var(--espace-4);
+  border-radius: var(--rayon-sm);
+  border: 1.5px dashed var(--or);
+  background-color: rgba(30, 8, 4, 0.65);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--duree-rapide) var(--courbe), border-color var(--duree-rapide);
+}
+
+.gen-dropzone:hover,
+.gen-dropzone.is-dragover {
+  background-color: rgba(90, 42, 23, 0.45);
+  border-color: var(--or-clair);
+}
+
+.gen-dropzone__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gen-dropzone__title {
+  font-size: var(--texte-sm);
+  font-weight: 700;
+  color: var(--blanc);
+}
+
+.gen-dropzone__sub {
+  font-size: var(--texte-xs);
+  color: var(--beige);
+}
+
+/* Curseurs de cadrage */
+.gen-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.gen-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gen-slider-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--texte-sm);
+  font-weight: 600;
+  color: var(--blanc);
+}
+
+.gen-slider-val {
+  font-size: var(--texte-xs);
+  font-weight: 700;
+  color: var(--or-clair);
+  font-variant-numeric: tabular-nums;
+}
+
+.gen-range {
+  width: 100%;
+  min-height: var(--cible-min);
+  accent-color: var(--or);
+  cursor: pointer;
+}
+
+/* Sélecteurs segmentés (format, couleur de texte) */
+.gen-segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-2);
+}
+
+.gen-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-2);
+  min-height: var(--cible-min);
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--rayon-sm);
+  border: 1.5px solid var(--filet);
+  background-color: var(--bordeaux);
+  color: var(--beige);
+  font-size: var(--texte-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--duree-rapide), background-color var(--duree-rapide), color var(--duree-rapide);
+}
+
+.gen-seg-btn[aria-pressed="true"] {
+  border-color: var(--or-clair);
+  background-color: rgba(245, 166, 35, 0.16);
+  color: var(--blanc);
+}
+
+.gen-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--beige);
+  flex-shrink: 0;
+}
+
+.gen-color-dot--dark {
+  background-color: #1E0804;
+}
+
+.gen-color-dot--light {
+  background-color: #FFFFFF;
+}
+
+/* Repli par appui long sur mobile */
+.gen-longpress-box {
+  padding: var(--espace-4);
+  border-radius: var(--rayon);
+  border: 1px solid var(--or);
+  background-color: var(--brun);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+}
+
+.gen-longpress-box[hidden] {
+  display: none;
+}
+
+.gen-longpress-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--rayon-sm);
+  border: 1px solid var(--filet);
+}

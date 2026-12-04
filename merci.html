@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Merci — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta
+    name="description"
+    content="Confirmation de commande et ticket numérique avec QR code pour le Gala de Confraternité des STIM, Édition 1.0."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/billetterie.css" />
+</head>
+<body id="top">
+  <div id="site-header-slot"></div>
+
+  <main id="contenu" tabindex="-1">
+    <section class="page-hero motif-filigrane no-print">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1>Confirmation et ticket numérique</h1>
+        <p class="page-hero__lead">
+          Conserve précieusement ton numéro unique et ton QR code pour le contrôle à l’entrée le samedi 19 décembre 2026.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="card card--featured" id="merci-summary" hidden style="margin-bottom: var(--espace-5);"></article>
+
+        <div class="form" id="merci-tickets-list"></div>
+
+        <article class="card card--a-venir" id="merci-empty" hidden>
+          <h2 class="card__title">Aucune commande récente trouvée</h2>
+          <p class="card__body">
+            Aucune commande n’est enregistrée dans cette session. Choisis ton pass sur la page Billetterie ou vérifie un numéro existant.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="billetterie.html">Aller à la billetterie</a>
+          </div>
+        </article>
+
+        <div class="btn-group no-print" style="margin-top: var(--espace-6);">
+          <button type="button" class="btn btn--primary" id="merci-print-btn">Imprimer ou enregistrer en PDF</button>
+          <a class="btn btn--secondary" href="billetterie.html#verifier">Vérifier un ticket</a>
+          <a class="btn btn--ghost" href="jy-serai.html">Créer mon affiche J’y serai</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script type="module" src="js/merci.js"></script>
+</body>
+</html>
