@@ -25,6 +25,7 @@ export function initPageLayout(content, options = {}) {
     activeId = '',
     pageTitle = '',
     transparentHeader = false,
+    skipPageOffset = false,
     showBreadcrumb = true,
   } = options;
 
@@ -160,7 +161,7 @@ export function initPageLayout(content, options = {}) {
   `;
 
   const mainEl = document.getElementById('contenu');
-  if (mainEl && !transparentHeader) {
+  if (mainEl && !transparentHeader && !skipPageOffset) {
     mainEl.classList.add('page-offset');
   }
 
@@ -326,14 +327,45 @@ function setupHeaderScroll() {
   const header = document.getElementById('site-header');
   if (!header) return;
 
-  function onScroll() {
-    const scrolled = window.scrollY > 40;
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  function update() {
+    const y = window.scrollY;
+    const scrolled = y > 40;
     header.classList.toggle('is-scrolled', scrolled);
     header.classList.toggle('site-header--scrolled', scrolled);
+
+    const delta = y - lastY;
+    const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+
+    if (y <= 80 || delta < -6 || atBottom) {
+      header.classList.remove('site-header--hidden');
+      document.body.classList.remove('is-scrolling-down');
+    } else if (delta > 8 && y > 110) {
+      header.classList.add('site-header--hidden');
+      document.body.classList.add('is-scrolling-down');
+    }
+
+    lastY = y;
+    ticking = false;
   }
 
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+
+  header.addEventListener('focusin', () => {
+    header.classList.remove('site-header--hidden');
+  });
 }
 
 function setupMobileMenu() {

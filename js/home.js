@@ -28,6 +28,7 @@ async function initHomePage() {
       activeId: 'accueil',
       pageTitle: '',
       transparentHeader: false,
+      skipPageOffset: true,
       showBreadcrumb: false,
     });
 
@@ -361,10 +362,12 @@ function renderComitePreview(content) {
 function renderSponsorsPreview(content) {
   const sponsors = content?.sponsors || {};
   const feuaCard = document.getElementById('home-feua-card');
+  const othersGrid = document.getElementById('home-sponsors-grid');
   const marqueeTrack = document.getElementById('home-sponsors-marquee');
   const callImg = document.getElementById('home-sponsors-call-img');
 
-  const feua = (sponsors.confirmes || []).find((s) => s.vedette) || sponsors.confirmes?.[0];
+  const confirmes = sponsors.confirmes || [];
+  const feua = confirmes.find((s) => s.vedette) || confirmes[0];
   if (feuaCard && feua) {
     const fbAction =
       feua.lienFacebookStatut === 'confirme' && feua.lienFacebook
@@ -389,8 +392,28 @@ function renderSponsorsPreview(content) {
     `;
   }
 
+  if (othersGrid) {
+    const others = confirmes.filter((s) => s.id !== feua?.id);
+    othersGrid.innerHTML = others
+      .map(
+        (s) => `
+        <article class="card">
+          <div class="card__header">
+            <div class="sponsor-logo-box sponsor-logo-box--sm">
+              <img src="${escapeHtml(s.logo)}" alt="Logo ${escapeHtml(s.sigle || s.nom)}" loading="lazy" width="64" height="64" />
+            </div>
+            <span class="tag tag--confirme"><span class="tag__dot" aria-hidden="true"></span>Partenaire</span>
+          </div>
+          <h3 class="card__title">${escapeHtml(s.sigle || s.nom)}</h3>
+          <p class="card__body">${escapeHtml(s.description || '')}</p>
+        </article>
+      `
+      )
+      .join('');
+  }
+
   if (marqueeTrack) {
-    const confirmedItems = (sponsors.confirmes || []).map(
+    const confirmedItems = confirmes.map(
       (s) => `
       <div class="sponsor-slot-pill sponsor-slot-pill--confirmed">
         <img src="${escapeHtml(s.logo)}" alt="Logo ${escapeHtml(s.sigle || s.nom)}" loading="lazy" width="36" height="36" />

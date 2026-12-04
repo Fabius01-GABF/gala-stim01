@@ -29,7 +29,7 @@ export function initScrollReveal() {
         observer.unobserve(entry.target);
       });
     },
-    { rootMargin: '0px 0px -24px 0px', threshold: 0.06 }
+    { rootMargin: '120px 0px 120px 0px', threshold: 0.01 }
   );
 
   function scan(root = document) {
@@ -39,7 +39,13 @@ export function initScrollReveal() {
       if (el.classList.contains('reveal-item')) return;
       el.classList.add('reveal-item');
       el.style.setProperty('--reveal-delay', `${(idx % 4) * 55}ms`);
-      observer.observe(el);
+
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 120 && rect.bottom > -120) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
     });
   }
 

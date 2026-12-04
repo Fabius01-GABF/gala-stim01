@@ -10,6 +10,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+[id] {
+  scroll-margin-top: 88px;
+}
+
 body {
   margin: 0;
   min-height: 100dvh;

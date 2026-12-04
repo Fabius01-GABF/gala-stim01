@@ -95,12 +95,20 @@ export function buildTicketHtml(pass, content, options = {}) {
     ? `<button type="button" class="btn btn--primary btn--full" data-ticket-select="${escapeHtml(pass.id)}">${escapeHtml(ctaLabel)}</button>`
     : `<a class="btn btn--primary btn--full" href="${escapeHtml(href)}">${escapeHtml(ctaLabel)}</a>`;
 
+  const artwork = pass.visuelFlottant || pass.visuel || '';
+  const stageHtml = artwork
+    ? `<div class="ticket__stage">
+         <img class="ticket__artwork" src="${escapeHtml(artwork)}" alt="Visuel ${escapeHtml(pass.nom)}" loading="lazy" width="220" height="280" />
+       </div>`
+    : '';
+
   return `
     <article class="ticket ticket--${escapeHtml(variant)}" data-pass-id="${escapeHtml(pass.id)}">
       <header class="ticket__band">
         <span class="ticket__code">${escapeHtml(pass.codeAffiche || pass.nom)}</span>
         <span class="ticket__status">${escapeHtml(pass.disponibiliteLabel || 'Disponible')}</span>
       </header>
+      ${stageHtml}
       <div class="ticket__top">
         <h3 class="ticket__name">${escapeHtml(pass.nom)}</h3>
         <div class="ticket__price">${escapeHtml(priceText)}</div>

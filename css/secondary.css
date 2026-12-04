@@ -47,9 +47,11 @@
 }
 
 body.is-mobile-menu-open .help-fab,
-body.is-form-focused .help-fab {
+body.is-form-focused .help-fab,
+body.is-scrolling-down .help-fab {
   opacity: 0;
   visibility: hidden;
+  transform: translateY(14px);
   pointer-events: none;
 }
 
@@ -70,7 +72,11 @@ body.is-form-focused .help-fab {
   font-size: var(--texte-xs);
   font-weight: 700;
   cursor: pointer;
-  transition: border-color var(--duree-rapide), color var(--duree-rapide), opacity var(--duree-rapide);
+  transition:
+    border-color var(--duree-rapide),
+    color var(--duree-rapide),
+    opacity var(--duree-rapide),
+    transform var(--duree-rapide);
 }
 
 @media (min-width: 960px) {

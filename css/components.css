@@ -293,6 +293,46 @@
   color: var(--blanc);
 }
 
+@keyframes ticket-hover-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+.ticket__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espace-4) var(--espace-4) 0;
+  background: radial-gradient(circle at 50% 60%, rgba(245, 166, 35, 0.2) 0%, rgba(44, 18, 11, 0) 72%);
+  overflow: hidden;
+}
+
+.ticket--binome .ticket__stage {
+  background: radial-gradient(circle at 50% 60%, rgba(229, 57, 53, 0.24) 0%, rgba(44, 18, 11, 0) 72%);
+}
+
+.ticket--groupe .ticket__stage {
+  background: radial-gradient(circle at 50% 60%, rgba(91, 211, 58, 0.22) 0%, rgba(44, 18, 11, 0) 72%);
+}
+
+.ticket__artwork {
+  width: auto;
+  height: 185px;
+  object-fit: contain;
+  animation: ticket-hover-float 6s ease-in-out infinite;
+  transition: transform var(--duree-normale) var(--courbe);
+}
+
+.ticket:hover .ticket__artwork {
+  transform: scale(1.06) translateY(-4px);
+  animation-play-state: paused;
+}
+
 .ticket__top {
   padding: var(--espace-5);
   display: flex;

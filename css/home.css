@@ -522,6 +522,11 @@
   justify-content: center;
 }
 
+.sponsor-logo-box--sm {
+  width: 72px;
+  height: 72px;
+}
+
 .sponsor-logo-box img {
   max-height: 100%;
   max-width: 100%;

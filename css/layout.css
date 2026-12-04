@@ -93,8 +93,14 @@
   background-color: rgba(30, 8, 4, 0.92);
   border-bottom: 1px solid var(--filet);
   transition:
+    transform var(--duree-normale) var(--courbe),
     background-color var(--duree-normale) var(--courbe),
     border-color var(--duree-normale) var(--courbe);
+}
+
+.site-header--hidden {
+  transform: translateY(-105%);
+  pointer-events: none;
 }
 
 .site-header--transparent {

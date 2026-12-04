@@ -205,7 +205,8 @@
           "Entrée individuelle pour la soirée du 19 décembre 2026",
           "Prestations détaillées du pass en cours de confirmation par le comité"
         ],
-        "visuel": "assets/tickets/pass_solo.png"
+        "visuel": "assets/tickets/pass_solo.png",
+        "visuelFlottant": "assets/webp/ticket-solo.webp"
       },
       {
         "id": "binome",
@@ -226,7 +227,8 @@
           "Entrée pour deux personnes le 19 décembre 2026",
           "Prestations détaillées du pass en cours de confirmation par le comité"
         ],
-        "visuel": "assets/tickets/pass_binome.jpg"
+        "visuel": "assets/tickets/pass_binome.jpg",
+        "visuelFlottant": "assets/webp/ticket-binome.webp"
       },
       {
         "id": "groupe",
@@ -247,7 +249,8 @@
           "Formule collective pour la soirée du 19 décembre 2026",
           "Nombre exact de personnes et prestations incluses à confirmer par le comité"
         ],
-        "visuel": "assets/tickets/pass_groupe.jpg"
+        "visuel": "assets/tickets/pass_groupe.jpg",
+        "visuelFlottant": "assets/webp/ticket-groupe.webp"
       }
     ],
     "conditionsStatut": "a_venir",
@@ -467,7 +470,7 @@
       { "id": "principal", "nom": "Sponsor principal", "emplacementsVides": 1 },
       { "id": "or", "nom": "Sponsors or", "emplacementsVides": 2 },
       { "id": "argent", "nom": "Sponsors argent", "emplacementsVides": 2 },
-      { "id": "partenaires", "nom": "Partenaires", "emplacementsVides": 2 },
+      { "id": "partenaires", "nom": "Sponsors et partenaires", "emplacementsVides": 5 },
       { "id": "medias", "nom": "Partenaires médias", "emplacementsVides": 2 }
     ],
     "confirmes": [
@@ -483,15 +486,36 @@
         "lienFacebook": "",
         "lienFacebookStatut": "a_venir",
         "lienFacebookLabel": "Page Facebook de la FEUA (lien à confirmer)"
-      }
-    ],
-    "aConfirmerDepuisAffiches": [
+      },
+      {
+        "id": "unstim",
+        "nom": "UNSTIM — Université Nationale des Sciences, Technologies, Ingénierie et Mathématiques",
+        "sigle": "UNSTIM Abomey",
+        "niveau": "partenaires",
+        "vedette": false,
+        "statut": "confirme",
+        "logo": "assets/webp/logo-unstim.webp",
+        "description": "Université publique dédiée aux sciences, technologies, ingénierie et mathématiques au Bénin."
+      },
       {
         "id": "petiero",
         "nom": "Petiero Soins et Beauté",
+        "sigle": "Petiero",
+        "niveau": "partenaires",
+        "vedette": false,
+        "statut": "confirme",
         "logo": "assets/logos/petiero.jpeg",
-        "statut": "a_venir",
-        "remarque": "Logo présent sur l’affiche principale ; fiche officielle et niveau de partenariat à confirmer par le pôle sponsoring."
+        "description": "Partenaire officiel du Gala de Confraternité des STIM, Édition 1.0."
+      },
+      {
+        "id": "o-nickel",
+        "nom": "O’NICKEL",
+        "sigle": "O’NICKEL",
+        "niveau": "partenaires",
+        "vedette": false,
+        "statut": "confirme",
+        "logo": "assets/logos/o-nickel.PNG",
+        "description": "Partenaire officiel — «\u00A0Ne vous contentez pas du propre, exigez les O’NICKEL.\u00A0»"
       }
     ],
     "visuelAppel": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg",

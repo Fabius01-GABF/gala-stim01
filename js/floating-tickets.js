@@ -1,27 +1,15 @@
-/**
- * Composant Tickets Flottants (ordinateur et mobile).
- * Présent sur toutes les pages sauf billetterie.html.
- * Ne masque jamais les champs de formulaire ni le menu mobile.
- */
-
 import { escapeHtml, formatPriceXof } from './content-loader.js';
 import { getIconSvg } from './icons.js';
 
-/**
- * Vérifie si la page courante est la billetterie.
- * @returns {boolean}
- */
 function isBilletteriePage() {
   const path = window.location.pathname.toLowerCase();
   return path.endsWith('/billetterie.html') || path.endsWith('billetterie.html');
 }
 
-/**
- * Construit les lignes des trois pass pour le panneau flottant ou la feuille mobile.
- * @param {Array<object>} passes
- * @param {object} content
- * @returns {string}
- */
+function getPassArtwork(pass) {
+  return pass.visuelFlottant || pass.visuel || 'assets/webp/ticket-solo.webp';
+}
+
 function buildFloatingRows(passes, content) {
   const actionLabel = content?.ticketsFlottants?.actionChoisir || 'Choisir';
   const devise = content?.billetterie?.devise || 'F CFA';
@@ -32,11 +20,12 @@ function buildFloatingRows(passes, content) {
       const price = pass.prixFormate || formatPriceXof(pass.prix, devise);
       const href = `billetterie.html?pass=${encodeURIComponent(pass.id)}`;
       const fullAria = `${actionLabel} ${pass.nom} — ${price} (${pass.personnesLabel || ''})`;
+      const art = getPassArtwork(pass);
 
       return `
         <div class="ft-ticket-row ft-ticket-row--${escapeHtml(color)}">
           <div class="ft-ticket-row__left">
-            <span class="ft-ticket-row__swatch" aria-hidden="true"></span>
+            <img class="ft-ticket-row__thumb" src="${escapeHtml(art)}" alt="${escapeHtml(pass.nom)}" width="42" height="54" loading="lazy" />
             <div>
               <span class="ft-ticket-row__name">${escapeHtml(pass.nom)}</span>
               <span class="ft-ticket-row__price">${escapeHtml(price)} · ${escapeHtml(pass.personnesLabel || '')}</span>
@@ -53,10 +42,9 @@ function buildFloatingRows(passes, content) {
 }
 
 /**
- * Initialise les tickets flottants sur la page courante.
+ * Initialise le panneau flottant des trois tickets sur ordinateur et mobile.
  * @param {object} content
  * @param {object} [options]
- * @param {boolean} [options.hideFloatingTickets=false]
  */
 export function initFloatingTickets(content, options = {}) {
   if (options.hideFloatingTickets || isBilletteriePage()) {
@@ -73,6 +61,10 @@ export function initFloatingTickets(content, options = {}) {
   const mobileText = ft.boutonMobile || 'Pass dès 6 000 F';
   const closeLabel = ft.fermer || 'Fermer la fenêtre des pass';
   const rowsHtml = buildFloatingRows(passes, content);
+
+  const solo = passes.find((p) => p.id === 'simple') || passes[0];
+  const binome = passes.find((p) => p.id === 'binome') || passes[1] || passes[0];
+  const groupe = passes.find((p) => p.id === 'groupe') || passes[2] || passes[0];
 
   const existing = document.getElementById('floating-tickets-root');
   if (existing) existing.remove();
@@ -105,12 +97,12 @@ export function initFloatingTickets(content, options = {}) {
         aria-controls="ft-desktop-popover"
         aria-label="${escapeHtml(pastilleText)} — Voir les trois formules de pass"
       >
-        <span class="ft-mini-fan" aria-hidden="true">
-          <span class="ft-mini-ticket"></span>
-          <span class="ft-mini-ticket"></span>
-          <span class="ft-mini-ticket"></span>
+        <span class="ft-art-fan" aria-hidden="true">
+          <img class="ft-art-ticket ft-art-ticket--binome" src="${escapeHtml(getPassArtwork(binome))}" alt="" width="64" height="86" />
+          <img class="ft-art-ticket ft-art-ticket--simple" src="${escapeHtml(getPassArtwork(solo))}" alt="" width="68" height="90" />
+          <img class="ft-art-ticket ft-art-ticket--groupe" src="${escapeHtml(getPassArtwork(groupe))}" alt="" width="64" height="86" />
         </span>
-        <span class="ft-trigger__label">${escapeHtml(pastilleText)}</span>
+        <span class="ft-trigger__pill">${escapeHtml(pastilleText)}</span>
       </button>
     </aside>
 
@@ -124,10 +116,10 @@ export function initFloatingTickets(content, options = {}) {
         aria-controls="ft-sheet-backdrop"
       >
         <span class="ft-mobile-bar__info">
-          <span class="ft-mini-fan" aria-hidden="true">
-            <span class="ft-mini-ticket"></span>
-            <span class="ft-mini-ticket"></span>
-            <span class="ft-mini-ticket"></span>
+          <span class="ft-mini-fan-img" aria-hidden="true">
+            <img src="${escapeHtml(getPassArtwork(binome))}" alt="" width="28" height="38" />
+            <img src="${escapeHtml(getPassArtwork(solo))}" alt="" width="30" height="40" />
+            <img src="${escapeHtml(getPassArtwork(groupe))}" alt="" width="28" height="38" />
           </span>
           <span class="ft-mobile-bar__text">${escapeHtml(mobileText)}</span>
         </span>
