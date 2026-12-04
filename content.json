@@ -333,7 +333,18 @@
       "Accessoires et coiffes traditionnels bienvenus"
     ],
     "boutonGuide": "Voir les conseils dress code",
-    "boutonJySerai": "Créer mon affiche"
+    "boutonJySerai": "Créer mon affiche",
+    "conseilsFemmes": [
+      "Robes ou ensembles en pagne tissé, wax, bazin ou dentelle traditionnelle",
+      "Coiffes, foulards (gèlè) et bijoux artisanaux béninois",
+      "Privilégier des chaussures adaptées à une soirée prolongée"
+    ],
+    "conseilsHommes": [
+      "Boubou, agbada, tunique brodée ou ensemble chemise/pantalon en pagne traditionnel",
+      "Chapeau traditionnel ou accessoires sobres assortis",
+      "Coupes soignées mettant en valeur les ateliers de couture locaux"
+    ],
+    "noteDroits": "Les visuels présentés sur le site proviennent exclusivement des supports officiels autorisés par le comité d’organisation."
   },
   "jySerai": {
     "statut": "confirme",
@@ -486,7 +497,158 @@
     "visuelAppel": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg",
     "visuelAppelPreview": "assets/webp/call-sponsors-600.webp",
     "visuelAppelAlt": "Affiche officielle Appel aux partenaires et sponsoring du Gala de Confraternité des STIM, le 19 décembre 2026",
-    "boutonDevenirPartenaire": "Devenir partenaire"
+    "boutonDevenirPartenaire": "Devenir partenaire",
+    "avantagesNiveaux": [
+      { "niveau": "Sponsor principal", "detail": "Visibilité majeure sur l’affiche officielle, la scène et l’ensemble des supports numériques (modalités détaillées dans le dossier de sponsoring)." },
+      { "niveau": "Sponsors or et argent", "detail": "Présence de marque sur le site, les visuels de communication et les supports le soir du gala." },
+      { "niveau": "Partenaires, médias et techniques", "detail": "Mention dédiée sur le site et relais croisés pendant la campagne." }
+    ],
+    "galerieVisuels": [
+      { "src": "assets/affiches/FULL.jpg", "preview": "assets/webp/full-800.webp", "titre": "Affiche officielle du Gala", "alt": "Affiche officielle du Gala de Confraternité des STIM, Édition 1.0" },
+      { "src": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "preview": "assets/webp/call-sponsors-600.webp", "titre": "Appel aux partenaires et sponsoring", "alt": "Affiche officielle Appel aux partenaires et sponsoring" },
+      { "src": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "preview": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "titre": "Ouverture de la billetterie", "alt": "Affiche Billetterie ouverte pour les trois pass du Gala" },
+      { "src": "assets/affiches/J_Y_SERAI.jpg", "preview": "assets/webp/j-y-serai-600.webp", "titre": "Modèle d’affiche J’y serai", "alt": "Modèle carré de l’affiche J’y serai" }
+    ]
+  },
+  "tonTicket": {
+    "titre": "Ton ticket numérique",
+    "sousTitre": "Un seul billet numérique pour trois fonctions essentielles le soir du gala.",
+    "regle": "Le QR code sert à valider ton entrée à l’accueil. Une fois contrôlé, il n’est plus transférable.",
+    "colonnes": [
+      { "titre": "Identifier", "icone": "shield", "texte": "Chaque pass porte un numéro unique et la couleur de ta formule (or pour simple, rouge pour binôme, vert pour groupe)." },
+      { "titre": "Entrer", "icone": "ticket", "texte": "Présente ton QR code sur téléphone ou imprimé dès ton arrivée aux guichets d’accueil." },
+      { "titre": "Vérifier", "icone": "check", "texte": "Contrôle instantané à l’entrée et vérification en ligne depuis la page Billetterie." }
+    ]
+  },
+  "duClicAuTicket": {
+    "titre": "Du clic au ticket",
+    "sousTitre": "Quatre étapes simples pour obtenir ton pass et entrer sereinement le 19 décembre.",
+    "etapes": [
+      { "numero": "01", "titre": "Achat en ligne", "texte": "Choisis ton pass simple, binôme ou groupe et complète tes coordonnées." },
+      { "numero": "02", "titre": "Réception du QR", "texte": "Reçois ton ticket numérique et son QR code par e-mail ou via WhatsApp." },
+      { "numero": "03", "titre": "Présentation à l’accueil", "texte": "Affiche ton ticket sur smartphone ou en version imprimée devant l’équipe protocole." },
+      { "numero": "04", "titre": "Entrée au gala", "texte": "Une fois scanné, ton accès est validé pour toute la soirée." }
+    ]
+  },
+  "vocabulaire": {
+    "titre": "Un peu de vocab",
+    "sousTitre": "Quatre repères rapides pour parler le même langage avant le 19 décembre.",
+    "entrees": [
+      { "mot": "STIM", "definition": "Sciences, Technologies, Ingénierie et Mathématiques : les quatre piliers qui rassemblent nos établissements." },
+      { "mot": "Confraternité", "definition": "La solidarité entre étudiants, filières et promotions d’écoles scientifiques au-delà des campus." },
+      { "mot": "J’y serai", "definition": "Ton affiche personnalisée en tenue traditionnelle à partager avant le gala avec ton nom." },
+      { "mot": "Édition 1.0", "definition": "Le coup d’envoi officiel du premier Gala de Confraternité des STIM, le 19 décembre 2026." }
+    ]
+  },
+  "resteConnecte": {
+    "titre": "Reste connecté",
+    "sousTitre": "Reçois l’annonce du lieu, des horaires et du programme dès leur validation par le comité.",
+    "chaineStatut": "a_venir",
+    "chaineLabel": "Chaîne WhatsApp officielle (lien à confirmer)",
+    "pwaTitre": "Ajouter le site à ton écran d’accueil",
+    "pwaTexte": "Accède à ton ticket numérique et au générateur «\u00A0J’y serai\u00A0» en un geste depuis ton téléphone.",
+    "pwaBouton": "Installer / Épingler sur mon téléphone"
+  },
+  "appelFinal": {
+    "titre": "On y va\u00A0?",
+    "signature": "J’y serai.",
+    "texte": "Réserve ton pass dès 6 000 F CFA et prépare ton affiche personnalisée pour le samedi 19 décembre 2026.",
+    "boutonPass": "Prendre mon pass",
+    "boutonAffiche": "Créer mon affiche J’y serai"
+  },
+  "aideWidget": {
+    "bouton": "Aide",
+    "titre": "Une question sur le gala\u00A0?",
+    "labelChamp": "Ta question",
+    "placeholder": "Ex. Mobile Money, pass groupe, tenue, lieu…",
+    "aucuneReponse": "Aucune réponse directe trouvée dans la FAQ. Écris directement au comité sur WhatsApp ou par téléphone.",
+    "boutonWhatsapp": "Poser ma question sur WhatsApp"
+  },
+  "espaceMedias": {
+    "titre": "Espace médias et presse",
+    "sousTitre": "Communiqué officiel, visuels haute définition, logos des établissements et contact presse pour les journalistes, créateurs et relais étudiants.",
+    "communiqueTitre": "Communiqué de présentation — Édition 1.0",
+    "communiqueParagraphes": [
+      "Les Bureaux de Sections Fédérales d’Entités organisent la première édition du Gala de Confraternité des STIM (Sciences, Technologies, Ingénierie et Mathématiques) le samedi 19 décembre 2026 au Bénin.",
+      "Placé sous la signature «\u00A0Devines quoi\u00A0? J’y serai.\u00A0» et un dress code traditionnel, l’événement réunit les étudiants de l’ENSTP, de l’ENSGEP, de l’ENSGMM et d’un quatrième établissement en cours de confirmation autour d’une soirée de rencontre, de culture et de réseau.",
+      "La billetterie propose trois formules : Pass simple à 6 000 F CFA, Pass binôme à 10 000 F CFA et Pass groupe à 55 000 F CFA. La FEUA (Fédération des Étudiants de l’Université d’Abomey) est le premier sponsor confirmé de cette édition."
+    ],
+    "biographiesStatut": "a_venir",
+    "biographiesTexte": "Les biographies des porte-parole et du bureau d’organisation seront mises à disposition après publication officielle du comité."
+  },
+  "galerie": {
+    "titre": "Galerie et médias",
+    "sousTitre": "Visuels officiels de la campagne, aperçus des pass et couverture de l’événement.",
+    "apresEvenementTitre": "Albums photos et vidéo récapitulative",
+    "apresEvenementTexte": "Les albums par temps fort et la vidéo récapitulative seront publiés ici après le samedi 19 décembre 2026.",
+    "presseSectionTitre": "Ils en parlent",
+    "presseSectionTexte": "La revue de presse et les articles médias seront ajoutés au fil des parutions.",
+    "items": [
+      { "id": "affiche-officielle", "categorie": "Campagne", "titre": "Affiche officielle Édition 1.0", "src": "assets/affiches/FULL.jpg", "thumb": "assets/webp/full-800.webp", "alt": "Affiche officielle du Gala de Confraternité des STIM, 19 décembre 2026" },
+      { "id": "affiche-billetterie", "categorie": "Billetterie", "titre": "Affiche Billetterie ouverte", "src": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "thumb": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "alt": "Affiche d’ouverture de la billetterie : Pass solo 6 000 F, binôme 10 000 F, groupe 55 000 F" },
+      { "id": "affiche-sponsors", "categorie": "Partenaires", "titre": "Appel aux partenaires et sponsoring", "src": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "thumb": "assets/webp/call-sponsors-600.webp", "alt": "Affiche Appel aux partenaires et sponsoring" },
+      { "id": "affiche-jy-serai", "categorie": "Campagne", "titre": "Modèle d’affiche J’y serai", "src": "assets/affiches/J_Y_SERAI.jpg", "thumb": "assets/webp/j-y-serai-600.webp", "alt": "Affiche modèle personnalisable J’y serai" },
+      { "id": "dress-portrait", "categorie": "Dress code", "titre": "Inspiration tenue traditionnelle", "src": "assets/images/hero-portrait.png", "thumb": "assets/webp/hero-portrait-480.webp", "alt": "Portrait en tenue traditionnelle béninoise de l’affiche officielle" },
+      { "id": "avant-projet-programme", "categorie": "Programme (avant-projet)", "titre": "Visuel de travail du programme (à confirmer)", "src": "assets/affiches/PROGRAMME_SOIREE.jpg", "thumb": "assets/affiches/PROGRAMME_SOIREE.jpg", "alt": "Avant-projet visuel du programme de la soirée, en attente de validation du comité" },
+      { "id": "ticket-solo", "categorie": "Tickets", "titre": "Visuel Pass simple (6 000 F CFA)", "src": "assets/tickets/pass_solo.png", "thumb": "assets/tickets/pass_solo.png", "alt": "Maquette du Pass solo à 6 000 F CFA" },
+      { "id": "ticket-binome", "categorie": "Tickets", "titre": "Visuel Pass binôme (10 000 F CFA)", "src": "assets/tickets/pass_binome.jpg", "thumb": "assets/tickets/pass_binome.jpg", "alt": "Maquette du Pass binôme à 10 000 F CFA" },
+      { "id": "ticket-groupe", "categorie": "Tickets", "titre": "Visuel Pass groupe (55 000 F CFA)", "src": "assets/tickets/pass_groupe.jpg", "thumb": "assets/tickets/pass_groupe.jpg", "alt": "Maquette du Pass groupe à 55 000 F CFA" }
+    ]
+  },
+  "actualites": {
+    "titre": "Actualités et annonces",
+    "sousTitre": "Suivez les annonces officielles du comité jusqu’au 19 décembre 2026.",
+    "epingle": "Édition 1.0 confirmée le samedi 19 décembre 2026 · Lieu en cours d’annonce.",
+    "items": [
+      {
+        "id": "annonce-date-tarifs",
+        "date": "Décembre 2026",
+        "categorie": "Officiel",
+        "titre": "Annonce de l’Édition 1.0 et des trois formules de pass",
+        "resume": "Le Gala de Confraternité des STIM se tiendra le samedi 19 décembre 2026 en tenue traditionnelle. Les tarifs sont fixés à 6 000 F CFA (simple), 10 000 F CFA (binôme) et 55 000 F CFA (groupe).",
+        "image": "assets/webp/full-800.webp",
+        "lien": "billetterie.html",
+        "lienTexte": "Découvrir les pass"
+      },
+      {
+        "id": "annonce-jy-serai",
+        "date": "Décembre 2026",
+        "categorie": "Communauté",
+        "titre": "Lancement du générateur d’affiche «\u00A0J’y serai\u00A0»",
+        "resume": "Chaque étudiant et invité peut désormais créer localement son affiche carrée 1080 sur 1080 px (ou format Story) sans envoyer sa photo sur un serveur.",
+        "image": "assets/webp/j-y-serai-600.webp",
+        "lien": "jy-serai.html",
+        "lienTexte": "Créer mon affiche"
+      },
+      {
+        "id": "annonce-feua-sponsors",
+        "date": "Décembre 2026",
+        "categorie": "Partenaires",
+        "titre": "La FEUA confirme son soutien et l’appel au sponsoring est ouvert",
+        "resume": "La Fédération des Étudiants de l’Université d’Abomey ouvre la liste des partenaires. Les entreprises et institutions souhaitant associer leur marque peuvent contacter le pôle sponsoring.",
+        "image": "assets/webp/call-sponsors-600.webp",
+        "lien": "sponsors.html",
+        "lienTexte": "Voir les partenaires"
+      }
+    ]
+  },
+  "telechargements": {
+    "titre": "Téléchargements",
+    "sousTitre": "Ressources officielles prêtes au téléchargement et fichiers en cours de préparation par le pôle communication.",
+    "disponibles": [
+      { "titre": "Affiche officielle HD", "format": "JPG · 1472 × 1472 px", "poids": "839 Ko", "href": "assets/affiches/FULL.jpg", "thumb": "assets/webp/full-800.webp" },
+      { "titre": "Affiche Billetterie ouverte", "format": "JPG · 1080 × 1080 px", "poids": "533 Ko", "href": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "thumb": "assets/affiches/BILLETERIE_OUVERTE_.jpg" },
+      { "titre": "Visuel Appel aux partenaires et sponsoring", "format": "JPG · 1080 × 1080 px", "poids": "516 Ko", "href": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "thumb": "assets/webp/call-sponsors-600.webp" },
+      { "titre": "Affiche modèle «\u00A0J’y serai\u00A0»", "format": "JPG · 1080 × 1080 px", "poids": "389 Ko", "href": "assets/affiches/J_Y_SERAI.jpg", "thumb": "assets/webp/j-y-serai-600.webp" }
+    ],
+    "aVenir": [
+      { "titre": "Affiche sans texte pour relais", "format": "PNG / JPG", "statut": "a_venir" },
+      { "titre": "Kit média complet (logos, charte, polices)", "format": "ZIP", "statut": "a_venir" },
+      { "titre": "Dossier de sponsoring officiel", "format": "PDF", "statut": "a_venir" },
+      { "titre": "Programme officiel détaillé", "format": "PDF", "statut": "a_venir" },
+      { "titre": "Fonds d’écran mobile et ordinateur", "format": "PNG", "statut": "a_venir" },
+      { "titre": "Règlement et consignes d’accès", "format": "PDF", "statut": "a_venir" }
+    ]
   },
   "contact": {
     "titre": "Contact et renseignements",
@@ -542,6 +704,48 @@
         "theme": "J’y serai",
         "question": "Mes photos importées dans le générateur «\u00A0J’y serai\u00A0» sont-elles enregistrées\u00A0?",
         "reponse": "Non. Le traitement s’effectue localement dans votre navigateur sur un canvas HTML5. Aucune photo n’est envoyée ou stockée sur un serveur."
+      },
+      {
+        "id": "paiement-momo",
+        "theme": "Billets et paiement",
+        "question": "Puis-je payer par Mobile Money\u00A0?",
+        "reponse": "Oui. La billetterie prévoit le paiement par Mobile Money (MTN MoMo, Moov Money, Celtiis Cash) et carte bancaire via la passerelle locale configurée, ainsi qu’un repli par paiement manuel via WhatsApp au +229 01 62 38 24 49."
+      },
+      {
+        "id": "transfert-ticket",
+        "theme": "Remboursement",
+        "question": "Puis-je offrir ou transférer mon ticket\u00A0?",
+        "reponse": "Un ticket reste utilisable avant le contrôle à l’entrée selon les conditions qui seront précisées par le comité. Une fois son QR code scanné à l’accueil, il n’est plus transférable."
+      },
+      {
+        "id": "remboursement-politique",
+        "theme": "Remboursement",
+        "question": "Quelle est la politique de remboursement\u00A0?",
+        "reponse": "Les conditions précises de remboursement sont en cours de validation par la trésorerie et seront publiées sur la page Confidentialité et conditions de vente avant l’ouverture définitive des paiements en ligne."
+      },
+      {
+        "id": "acces-securite",
+        "theme": "Accès et sécurité",
+        "question": "Quelles consignes prévoir pour l’accès le soir du gala\u00A0?",
+        "reponse": "Apporte ton QR code numérique ou imprimé ainsi qu’une pièce d’identité ou carte d’étudiant. Les informations d’accès, de parking et de sécurité seront complétées dès l’annonce du lieu."
+      },
+      {
+        "id": "obtenir-affiche",
+        "theme": "J’y serai",
+        "question": "Comment obtenir mon affiche personnalisée «\u00A0J’y serai\u00A0»\u00A0?",
+        "reponse": "Ouvre la page J’y serai, importe ta photo (JPG, PNG ou WebP), ajuste le zoom et le cadrage, saisis ton nom puis télécharge ton affiche PNG en 1080 sur 1080 px (ou en format Story)."
+      },
+      {
+        "id": "devenir-sponsor",
+        "theme": "Sponsors",
+        "question": "Comment devenir sponsor ou partenaire de l’événement\u00A0?",
+        "reponse": "Rendez-vous sur la page Sponsors ou Contact pour remplir le formulaire dédié, ou contactez directement le comité au +229 01 62 38 24 49."
+      },
+      {
+        "id": "contacter-comite",
+        "theme": "Contact",
+        "question": "Comment joindre rapidement le comité d’organisation\u00A0?",
+        "reponse": "Par téléphone ou WhatsApp au +229 01 62 38 24 49 (du lundi au samedi, de 09 h 00 à 19 h 00), ou via le formulaire de la page Contact."
       }
     ]
   },

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Sponsors et partenaires — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="FEUA en vedette, niveaux de sponsoring, visuels officiels et formulaire Devenir partenaire du Gala de Confraternité des STIM." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Sponsors et partenaires — Gala de Confraternité des STIM" />
+  <meta property="og:description" content="Associez votre marque à la première édition du Gala des STIM le 19 décembre 2026. Sponsor confirmé : la FEUA." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="sponsors" data-page-title="Sponsors et partenaires" data-active-nav="sponsors">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="sponsors.titre">Sponsors et partenaires</h1>
+        <p class="page-hero__lead" data-content="sponsors.appelPitch"></p>
+        <div class="btn-group" style="margin-top: var(--espace-4);">
+          <a class="btn btn--primary" href="#devenir-partenaire" data-content="sponsors.boutonDevenirPartenaire">Devenir partenaire</a>
+          <span class="tag tag--a_venir" data-content="sponsors.dossierSponsoring.label">Dossier de sponsoring (PDF à venir)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="card card--featured" id="sponsors-feua-spot" style="margin-bottom: var(--espace-6);"></article>
+        <div id="sponsors-levels-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="devenir-partenaire">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Appel au sponsoring</span>
+          <h2 class="section-header__title">Avantages et prise de contact partenaire</h2>
+        </header>
+        <div class="grid grid--3" id="sponsors-advantages-list" style="margin-bottom: var(--espace-6);"></div>
+
+        <div class="grid grid--sidebar">
+          <form class="card form" id="sponsors-partner-form" novalidate>
+            <h3 class="card__title">Formulaire «&nbsp;Devenir partenaire&nbsp;»</h3>
+            <div class="field">
+              <label class="field__label" for="sp-societe">Société ou organisation<span class="field__required" aria-hidden="true">*</span></label>
+              <input class="input" id="sp-societe" name="societe" type="text" required placeholder="Nom de votre entreprise ou institution" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="sp-contact">Contact (e-mail ou téléphone)<span class="field__required" aria-hidden="true">*</span></label>
+              <input class="input" id="sp-contact" name="contact" type="text" data-validate="contact" required placeholder="contact@entreprise.bj ou +229..." />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="sp-niveau">Niveau souhaité</label>
+              <select class="select" id="sp-niveau" name="niveau"></select>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="sp-msg">Message<span class="field__required" aria-hidden="true">*</span></label>
+              <textarea class="textarea" id="sp-msg" name="message" required placeholder="Votre message au pôle sponsoring"></textarea>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field field--trap" aria-hidden="true">
+              <label for="sp-trap">Ne pas remplir</label>
+              <input id="sp-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <button type="submit" class="btn btn--primary">Envoyer ma demande de partenariat</button>
+            <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <aside class="poster-frame">
+            <img src="assets/webp/call-sponsors-600.webp" width="600" height="600" loading="lazy" alt="Affiche officielle Appel aux partenaires et sponsoring" />
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Supports officiels</span>
+          <h2 class="section-header__title">Galerie des visuels officiels</h2>
+        </header>
+        <div class="grid grid--4" id="sponsors-visuals-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

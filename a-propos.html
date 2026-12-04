@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>À propos — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Histoire, sens de la confraternité STIM, mission, valeurs et entités organisatrices du Gala de Confraternité des STIM (19 décembre 2026)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="À propos — Gala de Confraternité des STIM, Édition 1.0" />
+  <meta property="og:description" content="Première rencontre officielle réunissant les étudiants des filières scientifiques et techniques le 19 décembre 2026." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="a-propos" data-page-title="À propos" data-active-nav="a-propos">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="aPropos.titre">Un rendez-vous de confraternité entre filières STIM</h1>
+        <p class="page-hero__lead" data-content="aPropos.ouverture"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid--sidebar">
+          <div class="card">
+            <h2 class="card__title">Sens de la confraternité et mission</h2>
+            <div id="apropos-developpement"></div>
+            <p class="script-accent text-gold" style="font-size: 1.5rem;" data-content="aPropos.citationComite"></p>
+          </div>
+          <aside class="form">
+            <article class="card">
+              <h2 class="card__title">Sigle STIM</h2>
+              <p class="card__body" data-content="meta.sigleStim"></p>
+            </article>
+            <article class="card card--a-venir">
+              <div class="card__header">
+                <h2 class="card__title">Chiffres clés</h2>
+                <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge">À venir</span></span>
+              </div>
+              <p class="card__body" data-content="aPropos.chiffresMessage"></p>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Entités organisatrices</span>
+          <h2 class="section-header__title" data-content="meta.organisateurs"></h2>
+        </header>
+        <div class="site-footer__logos" id="apropos-schools"></div>
+        <div class="btn-group" style="margin-top: var(--espace-5);">
+          <a class="btn btn--primary" href="billetterie.html">Prendre mon pass</a>
+          <a class="btn btn--secondary" href="etablissements.html">Voir les établissements</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

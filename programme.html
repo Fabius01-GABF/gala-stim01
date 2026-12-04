@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Programme — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Déroulé prévisionnel par temps fort du Gala de Confraternité des STIM le samedi 19 décembre 2026 et ajout au calendrier (.ics)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Programme — Gala de Confraternité des STIM, Édition 1.0" />
+  <meta property="og:description" content="Temps forts du samedi 19 décembre 2026 et export calendrier (.ics). Horaires détaillés en cours de finalisation." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="programme" data-page-title="Programme" data-active-nav="programme">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="evenement.dateAffichage"></span>
+        <h1 data-content="programme.titre">Programme de la journée et de la soirée</h1>
+        <p class="page-hero__lead" data-content="programme.sousTitre"></p>
+        <div class="btn-group" style="margin-top: var(--espace-4);">
+          <button type="button" class="btn btn--primary" id="programme-ics-btn">Ajouter au calendrier (.ics)</button>
+          <a class="btn btn--secondary" href="galerie.html">Voir l’avant-projet visuel dans la galerie</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <article class="card card--a-venir" style="margin-bottom: var(--espace-6);">
+          <div class="card__header">
+            <h2 class="card__title" data-content="programme.carteAttenteTitre"></h2>
+            <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge">À venir</span></span>
+          </div>
+          <p class="card__body" data-content="programme.carteAttenteTexte"></p>
+          <p class="card__body" data-content="programme.noteAffiche"></p>
+        </article>
+
+        <div class="filter-pills" id="programme-filters" role="group" aria-label="Filtrer par temps fort"></div>
+        <div class="timeline" id="programme-timeline"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Alertes</span>
+          <h2 class="section-header__title">Recevoir le programme validé dès sa publication</h2>
+        </header>
+        <form class="card form" id="programme-alert-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="prog-alert-contact">E-mail ou numéro WhatsApp</label>
+            <div class="form--inline">
+              <input class="input" id="prog-alert-contact" name="contact" type="text" data-validate="contact" required placeholder="+229 01 XX XX XX XX ou prenom.nom@exemple.bj" />
+              <button type="submit" class="btn btn--primary">M’alerter</button>
+            </div>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field field--trap" aria-hidden="true">
+            <label for="prog-alert-trap">Ne pas remplir</label>
+            <input id="prog-alert-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

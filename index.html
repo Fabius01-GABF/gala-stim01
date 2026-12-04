@@ -9,6 +9,15 @@
     name="description"
     content="Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA. Crée ton affiche J’y serai."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Gala de Confraternité des STIM, Édition 1.0 · 19 décembre 2026" />
+  <meta
+    property="og:description"
+    content="Le premier Gala de Confraternité des STIM réunit les étudiants et les établissements le 19 décembre 2026. Dress code traditionnel. Pass dès 6 000 F CFA."
+  />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,6 +32,7 @@
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/floating-tickets.css" />
   <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
 </head>
 <body id="top">
   <div class="page-loader" id="page-loader" aria-hidden="true" hidden>
@@ -208,6 +218,28 @@
       </div>
     </section>
 
+    <!-- Ton ticket + Du clic au ticket -->
+    <section class="section" aria-labelledby="ton-ticket-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Fonctionnement</span>
+          <h2 class="section-header__title" id="ton-ticket-titre" data-content="tonTicket.titre"></h2>
+          <p class="section-header__desc" data-content="tonTicket.sousTitre"></p>
+        </header>
+        <div class="grid grid--3" id="home-ton-ticket-grid"></div>
+        <div class="notice" style="margin-top: var(--espace-4);">
+          <span data-content="tonTicket.regle"></span>
+        </div>
+
+        <header class="section-header" style="margin-top: var(--espace-8);">
+          <span class="section-header__eyebrow">Parcours rapide</span>
+          <h2 class="section-header__title" data-content="duClicAuTicket.titre"></h2>
+          <p class="section-header__desc" data-content="duClicAuTicket.sousTitre"></p>
+        </header>
+        <div class="grid grid--4" id="home-clic-ticket-grid"></div>
+      </div>
+    </section>
+
     <!-- 04 · Dress code court -->
     <section class="section" id="dress-code" aria-labelledby="dress-code-titre">
       <div class="container">
@@ -303,6 +335,57 @@
       </div>
     </section>
 
+    <!-- Vocabulaire + Reste connecté -->
+    <section class="section" aria-labelledby="vocab-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Repères</span>
+          <h2 class="section-header__title" id="vocab-titre" data-content="vocabulaire.titre"></h2>
+          <p class="section-header__desc" data-content="vocabulaire.sousTitre"></p>
+        </header>
+        <div class="vocab-grid" id="home-vocab-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="reste-connecte" aria-labelledby="reste-titre">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Alertes et accès rapide</span>
+          <h2 class="section-header__title" id="reste-titre" data-content="resteConnecte.titre"></h2>
+          <p class="section-header__desc" data-content="resteConnecte.sousTitre"></p>
+        </header>
+
+        <div class="grid grid--2">
+          <form class="card form" id="home-reste-form" novalidate>
+            <h3 class="card__title">Alertes par e-mail ou WhatsApp</h3>
+            <div class="field">
+              <label class="field__label" for="reste-contact">E-mail ou WhatsApp</label>
+              <input class="input" id="reste-contact" name="contact" type="text" data-validate="contact" required placeholder="+229 01 XX XX XX XX ou prenom.nom@exemple.bj" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field field--trap" aria-hidden="true">
+              <label for="reste-trap">Ne pas remplir</label>
+              <input id="reste-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="btn-group">
+              <button type="submit" class="btn btn--primary">M’inscrire aux alertes</button>
+              <span class="tag tag--a_venir" data-content="resteConnecte.chaineLabel"></span>
+            </div>
+            <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <article class="card">
+            <h3 class="card__title" data-content="resteConnecte.pwaTitre"></h3>
+            <p class="card__body" data-content="resteConnecte.pwaTexte"></p>
+            <div class="btn-group">
+              <button type="button" class="btn btn--secondary" id="home-pwa-btn" data-content="resteConnecte.pwaBouton"></button>
+            </div>
+            <div class="notice" id="home-pwa-msg" role="status" hidden><span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 08 · FAQ courte -->
     <section class="section" id="faq" aria-labelledby="faq-titre">
       <div class="container">
@@ -380,6 +463,23 @@
             </div>
             <p class="card__body" data-content="evenement.contact.email"></p>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appel final « On y va ? J'y serai. » -->
+    <section class="section" aria-labelledby="appel-final-titre">
+      <div class="container">
+        <div class="final-call motif-filigrane">
+          <h2 class="final-call__title" id="appel-final-titre">
+            <span data-content="appelFinal.titre"></span>
+            <span class="script-accent final-call__script" data-content="appelFinal.signature"></span>
+          </h2>
+          <p class="prose" data-content="appelFinal.texte"></p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="billetterie.html" data-content="appelFinal.boutonPass"></a>
+            <a class="btn btn--secondary" href="jy-serai.html" data-content="appelFinal.boutonAffiche"></a>
+          </div>
         </div>
       </div>
     </section>

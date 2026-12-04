@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Lieu et accès — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Informations de lieu, plan d’accès et alerte de publication pour le Gala de Confraternité des STIM du 19 décembre 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Lieu et accès — Gala de Confraternité des STIM, Édition 1.0" />
+  <meta property="og:description" content="Lieu à venir pour le samedi 19 décembre 2026. Inscris-toi aux alertes pour recevoir l’adresse exacte dès l’annonce." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="lieu" data-page-title="Lieu et accès" data-active-nav="">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="evenement.dateAffichage"></span>
+        <h1>Lieu et accès</h1>
+        <p class="page-hero__lead" data-content="evenement.lieu.texteCourt"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- État « à venir » tant que non confirmé dans content.json -->
+        <div id="lieu-a-venir-block" class="grid grid--sidebar">
+          <div class="venue-frame motif-filigrane">
+            <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="evenement.lieu.mention">Annonce prochaine</span></span>
+            <div class="venue-frame__box">
+              <p class="script-accent venue-frame__script" data-content="evenement.lieu.valeur">Lieu à venir</p>
+            </div>
+            <p class="text-muted" style="max-width: 52ch; margin: 0;">
+              L’adresse exacte, la carte OpenStreetMap, les repères zem/taxi/voiture, le parking et l’accessibilité PMR apparaîtront automatiquement ici dès confirmation du comité.
+            </p>
+          </div>
+
+          <form class="card form" id="lieu-alert-form" novalidate>
+            <h2 class="card__title">Recevoir l’annonce du lieu</h2>
+            <div class="field">
+              <label class="field__label" for="lieu-contact">E-mail ou numéro WhatsApp</label>
+              <input class="input" id="lieu-contact" name="contact" type="text" data-validate="contact" required placeholder="+229 01 XX XX XX XX ou prenom.nom@exemple.bj" />
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field field--trap" aria-hidden="true">
+              <label for="lieu-trap">Ne pas remplir</label>
+              <input id="lieu-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <button type="submit" class="btn btn--primary">M’alerter dès l’annonce</button>
+            <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+
+        <!-- État confirmé (OpenStreetMap sans clé API) -->
+        <div id="lieu-confirme-block" class="form" hidden>
+          <div class="card">
+            <h2 class="card__title">Adresse confirmée</h2>
+            <p class="card__body" id="lieu-adresse"></p>
+            <a class="btn btn--secondary btn--sm" id="lieu-osm-link" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">Ouvrir dans OpenStreetMap</a>
+          </div>
+          <iframe class="osm-frame" id="lieu-osm-frame" title="Carte OpenStreetMap du lieu du gala" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

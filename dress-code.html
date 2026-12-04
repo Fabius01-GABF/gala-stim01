@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Dress code : traditionnel — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Guide de la tenue traditionnelle (pagnes tissés, wax, bazin, tenues de cérémonie) pour le Gala de Confraternité des STIM du 19 décembre 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Dress code : traditionnel — Gala de Confraternité des STIM" />
+  <meta property="og:description" content="Pagnes, wax, bazin et créateurs béninois à l’honneur le 19 décembre 2026." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="dress-code" data-page-title="Dress code" data-active-nav="">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="dressCode.titre">Dress code : traditionnel</h1>
+        <p class="page-hero__lead" data-content="dressCode.sousTitre"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid grid--sidebar">
+        <div class="form">
+          <article class="card">
+            <h2 class="card__title">Conseils pour femmes</h2>
+            <ul class="list-reset ticket__inclusions" id="dress-femmes-list"></ul>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Conseils pour hommes</h2>
+            <ul class="list-reset ticket__inclusions" id="dress-hommes-list"></ul>
+          </article>
+          <article class="card card--featured">
+            <h2 class="card__title">Créateurs et artisans béninois</h2>
+            <p class="card__body" data-content="dressCode.description"></p>
+            <p class="text-muted" data-content="dressCode.noteDroits" style="margin: 0;"></p>
+            <div class="btn-group">
+              <a class="btn btn--primary" href="jy-serai.html">Créer mon affiche J’y serai</a>
+              <a class="btn btn--secondary" href="billetterie.html">Prendre mon pass</a>
+            </div>
+          </article>
+        </div>
+
+        <aside class="card">
+          <img src="assets/webp/hero-portrait-480.webp" srcset="assets/webp/hero-portrait-480.webp 480w, assets/webp/hero-portrait-800.webp 800w" sizes="(max-width: 767px) 320px, 420px" alt="Tenue traditionnelle officielle de l’affiche du gala" loading="lazy" />
+          <p class="text-muted" style="margin: 0;">Visuel officiel de campagne : tenue traditionnelle et tambour.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

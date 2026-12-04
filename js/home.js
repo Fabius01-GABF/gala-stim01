@@ -38,10 +38,14 @@ async function initHomePage() {
     renderManifesto(content);
     renderProgressiveProgramme(content);
     renderPassesPreview(content);
+    renderTonTicket(content);
+    renderDuClicAuTicket(content);
     renderDressCodePreview(content);
     renderJySeraiPreview(content);
     renderComitePreview(content);
     renderSponsorsPreview(content);
+    renderVocabulaire(content);
+    renderResteConnecte(content);
     renderFaqShort(content);
     renderContactSection(content);
   } catch {
@@ -500,6 +504,99 @@ function renderContactSection(content) {
       endpoint: SITE_CONFIG.forms.contactEndpoint,
     });
   }
+}
+
+/* --------------------------------------------------------------------------
+   Ton ticket, Du clic au ticket, Vocabulaire, Reste connecté (Phase 5)
+   -------------------------------------------------------------------------- */
+
+function renderTonTicket(content) {
+  const grid = document.getElementById('home-ton-ticket-grid');
+  if (!grid) return;
+  const cols = content?.tonTicket?.colonnes || [];
+  grid.innerHTML = cols
+    .map(
+      (c) => `
+      <article class="card">
+        <div class="card__header">
+          <span class="card__icon">${getIconSvg(c.icone)}</span>
+          <span class="tag tag--or">${escapeHtml(c.titre)}</span>
+        </div>
+        <h3 class="card__title">${escapeHtml(c.titre)}</h3>
+        <p class="card__body">${escapeHtml(c.texte)}</p>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function renderDuClicAuTicket(content) {
+  const grid = document.getElementById('home-clic-ticket-grid');
+  if (!grid) return;
+  const steps = content?.duClicAuTicket?.etapes || [];
+  grid.innerHTML = steps
+    .map(
+      (s) => `
+      <article class="card">
+        <div class="card__header">
+          <span class="step-item__num">${escapeHtml(s.numero)}</span>
+        </div>
+        <h3 class="card__title">${escapeHtml(s.titre)}</h3>
+        <p class="card__body">${escapeHtml(s.texte)}</p>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function renderVocabulaire(content) {
+  const grid = document.getElementById('home-vocab-grid');
+  if (!grid) return;
+  const entries = content?.vocabulaire?.entrees || [];
+  grid.innerHTML = entries
+    .map(
+      (e) => `
+      <article class="card">
+        <h3 class="script-accent vocab-card__word">${escapeHtml(e.mot)}</h3>
+        <p class="card__body">${escapeHtml(e.definition)}</p>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function renderResteConnecte(content) {
+  const form = document.getElementById('home-reste-form');
+  if (form) {
+    const trap = form.querySelector('.field--trap input');
+    if (trap) trap.name = SITE_CONFIG.forms.honeypotFieldName;
+    initValidatedForm(form, {
+      content,
+      endpoint: SITE_CONFIG.forms.alertEndpoint,
+    });
+  }
+
+  const installBtn = document.getElementById('home-pwa-btn');
+  const installMsg = document.getElementById('home-pwa-msg');
+  if (!installBtn || !installMsg) return;
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      return;
+    }
+    installMsg.hidden = false;
+    installMsg.querySelector('span').textContent =
+      'Sur Android (Chrome) : menu « Ajouter à l’écran d’accueil ». Sur iPhone (Safari) : bouton Partager puis « Sur l’écran d’accueil ».';
+  });
 }
 
 initHomePage();

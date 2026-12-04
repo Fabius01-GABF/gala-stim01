@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Galerie et médias — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Affiches officielles, visuels des pass et couverture du Gala de Confraternité des STIM avec visionneuse plein écran." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Galerie et médias — Gala de Confraternité des STIM" />
+  <meta property="og:description" content="Découvre les visuels officiels du Gala de Confraternité des STIM, Édition 1.0." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="galerie" data-page-title="Galerie" data-active-nav="galerie">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="galerie.titre">Galerie et médias</h1>
+        <p class="page-hero__lead" data-content="galerie.sousTitre"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-pills" id="galerie-filters" role="group" aria-label="Filtrer la galerie"></div>
+        <div class="grid grid--3" id="galerie-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container grid grid--2">
+        <article class="card card--a-venir">
+          <div class="card__header">
+            <h2 class="card__title" data-content="galerie.apresEvenementTitre"></h2>
+            <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge">À venir</span></span>
+          </div>
+          <p class="card__body" data-content="galerie.apresEvenementTexte"></p>
+        </article>
+        <article class="card card--a-venir">
+          <div class="card__header">
+            <h2 class="card__title" data-content="galerie.presseSectionTitre"></h2>
+            <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge">À venir</span></span>
+          </div>
+          <p class="card__body" data-content="galerie.presseSectionTexte"></p>
+          <div class="card__footer">
+            <a class="btn btn--secondary btn--sm" href="espace-medias.html">Ouvrir l’espace médias</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

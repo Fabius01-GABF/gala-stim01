@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>FAQ — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Questions fréquentes sur les pass, Mobile Money, le pass groupe, le dress code traditionnel, le lieu et le générateur J’y serai." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="FAQ — Gala de Confraternité des STIM, Édition 1.0" />
+  <meta property="og:description" content="Toutes les réponses pratiques sur la billetterie, le dress code et l’organisation du Gala des STIM." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Comment acheter un pass pour le gala ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Rendez-vous sur la page Billetterie ou ouvrez le module des pass pour choisir votre formule (simple, binôme ou groupe) et la quantité. Le règlement s'effectue via la passerelle paramétrée ou par validation manuelle via WhatsApp au +229 01 62 38 24 49."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Que couvre le pass groupe à 55 000 F CFA ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le pass groupe est facturé 55 000 F CFA. Le nombre exact de personnes incluses et les avantages associés sont en cours de confirmation par la trésorerie et le comité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Où et à quelle heure se déroule le Gala de Confraternité des STIM ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L'événement a lieu le samedi 19 décembre 2026. Le lieu précis et l'heure d'ouverture des portes sont à venir et seront annoncés prochainement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelle tenue porter le soir du gala ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le dress code officiel est traditionnel. Les pagnes tissés, wax, bazin et tenues de cérémonie d'inspiration béninoise et africaine sont à l'honneur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mes photos importées dans le générateur « J'y serai » sont-elles enregistrées ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Le traitement s'effectue localement dans votre navigateur sur un canvas HTML5. Aucune photo n'est envoyée ou stockée sur un serveur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Puis-je payer par Mobile Money ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui. La billetterie prévoit le paiement par Mobile Money (MTN MoMo, Moov Money, Celtiis Cash) et carte bancaire via la passerelle locale configurée, ainsi qu'un repli par paiement manuel via WhatsApp au +229 01 62 38 24 49."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Puis-je offrir ou transférer mon ticket ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Un ticket reste utilisable avant le contrôle à l'entrée selon les conditions qui seront précisées par le comité. Une fois son QR code scanné à l'accueil, il n'est plus transférable."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="faq" data-page-title="FAQ" data-active-nav="">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="faq.titre">Questions fréquentes</h1>
+        <p class="page-hero__lead">Filtre par thème ou recherche directement une réponse pratique sur le gala.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="field" style="margin-bottom: var(--espace-4);">
+          <label class="field__label" for="faq-search">Rechercher dans la FAQ</label>
+          <input class="input" id="faq-search" type="search" placeholder="Mot-clé : Mobile Money, groupe, pagne, lieu, photo…" />
+        </div>
+        <div class="filter-pills" id="faq-themes" role="group" aria-label="Filtrer par thème"></div>
+        <div id="faq-accordion"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

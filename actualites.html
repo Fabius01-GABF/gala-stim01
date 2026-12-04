@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Actualités — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Annonces officielles et actualités du Gala de Confraternité des STIM (date, tarifs, générateur J’y serai, partenaires)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Actualités — Gala de Confraternité des STIM" />
+  <meta property="og:description" content="Suivez les annonces officielles du comité jusqu’au samedi 19 décembre 2026." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="actualites" data-page-title="Actualités" data-active-nav="">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow" data-content="meta.edition"></span>
+        <h1 data-content="actualites.titre">Actualités et annonces</h1>
+        <p class="page-hero__lead" data-content="actualites.sousTitre"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="pinned-banner">
+          <span class="tag tag--or">À la une</span>
+          <strong data-content="actualites.epingle"></strong>
+        </div>
+        <div class="grid grid--3" id="actualites-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <form class="card form" id="actualites-alert-form" novalidate>
+          <h2 class="card__title">Recevoir les prochaines annonces</h2>
+          <div class="field">
+            <label class="field__label" for="act-contact">E-mail ou numéro WhatsApp</label>
+            <div class="form--inline">
+              <input class="input" id="act-contact" name="contact" type="text" data-validate="contact" required placeholder="+229 01 XX XX XX XX ou prenom.nom@exemple.bj" />
+              <button type="submit" class="btn btn--primary">M’abonner</button>
+            </div>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field field--trap" aria-hidden="true">
+            <label for="act-trap">Ne pas remplir</label>
+            <input id="act-trap" name="site_web_verification" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="notice" data-form-status role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

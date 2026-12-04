@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr-BJ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E0804" />
+  <title>Espace médias — Gala de Confraternité des STIM, Édition 1.0</title>
+  <meta name="description" content="Communiqué officiel, logos des établissements, visuels HD et contact presse du Gala de Confraternité des STIM." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_BJ" />
+  <meta property="og:title" content="Espace médias — Gala de Confraternité des STIM" />
+  <meta property="og:description" content="Communiqué de presse, visuels HD et ressources pour la presse et les partenaires médias." />
+  <meta property="og:image" content="assets/og/gala-stim-1200x630.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/floating-tickets.css" />
+  <link rel="stylesheet" href="css/secondary.css" />
+</head>
+<body id="top" data-page="espace-medias" data-page-title="Espace médias" data-active-nav="">
+  <div id="site-header-slot"></div>
+  <main id="contenu" tabindex="-1">
+    <div id="page-load-error" class="container" hidden><div class="notice notice--error" role="alert"><span>Impossible de charger content.json.</span></div></div>
+
+    <section class="page-hero motif-filigrane">
+      <div class="container">
+        <span class="page-hero__eyebrow">Presse et relais</span>
+        <h1 data-content="espaceMedias.titre">Espace médias et presse</h1>
+        <p class="page-hero__lead" data-content="espaceMedias.sousTitre"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid grid--sidebar">
+        <article class="card">
+          <h2 class="card__title" data-content="espaceMedias.communiqueTitre"></h2>
+          <div id="medias-communique-body"></div>
+        </article>
+
+        <aside class="form">
+          <article class="card">
+            <h2 class="card__title">Contact presse</h2>
+            <p class="card__body" data-content="evenement.contact.horairesReponse"></p>
+            <a class="btn btn--primary" data-content-href="evenement.contact.telephoneHref" href="tel:+2290162382449">
+              <span data-content="evenement.contact.telephone">+229 01 62 38 24 49</span>
+            </a>
+            <p class="text-muted" style="margin: 0;" data-content="evenement.contact.email"></p>
+          </article>
+
+          <article class="card card--a-venir">
+            <div class="card__header">
+              <h2 class="card__title">Biographies du comité</h2>
+              <span class="tag tag--a_venir"><span class="tag__dot" aria-hidden="true"></span><span data-content="etats.a_venir.badge">À venir</span></span>
+            </div>
+            <p class="card__body" data-content="espaceMedias.biographiesTexte"></p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-header__eyebrow">Identité des établissements</span>
+          <h2 class="section-header__title">Logos disponibles et visuels HD</h2>
+        </header>
+        <div class="grid grid--4" id="medias-logos-grid"></div>
+        <div class="btn-group" style="margin-top: var(--espace-5);">
+          <a class="btn btn--secondary" href="telechargements.html">Accéder aux téléchargements HD</a>
+          <a class="btn btn--ghost" href="galerie.html">Voir tous les visuels</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-slot"></div>
+  <script type="module" src="js/pages.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ import SITE_CONFIG from '../config.js';
 import { escapeHtml, hydrateBindings } from './content-loader.js';
 import { initValidatedForm } from './components.js';
 import { initFloatingTickets } from './floating-tickets.js';
+import { initHelpWidget } from './help-widget.js';
 import { getIconSvg } from './icons.js';
 
 /**
@@ -316,6 +317,10 @@ export function initPageLayout(content, options = {}) {
   initFloatingTickets(content, {
     hideFloatingTickets: Boolean(options.hideFloatingTickets),
   });
+
+  if (!options.hideHelpWidget) {
+    initHelpWidget(content);
+  }
 
   hydrateBindings(content);
 }
