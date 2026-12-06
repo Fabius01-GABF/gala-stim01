@@ -50,7 +50,7 @@ export const SITE_CONFIG = Object.freeze({
   },
 
   generator: {
-    templatePath: 'assets/affiches/J_Y_SERAI.jpg',
+    templatePath: 'assets/affiches/J_Y_SERAI.jpg?v=2',
     outputSize: 1080,
     storyWidth: 1080,
     storyHeight: 1920,
