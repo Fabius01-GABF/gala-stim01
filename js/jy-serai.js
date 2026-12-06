@@ -10,20 +10,20 @@ import { getIconSvg } from './icons.js';
 
 // Coordonnées mesurées sur assets/affiches/J_Y_SERAI.jpg (1080 x 1080)
 const ZONE = Object.freeze({
-  x: 311,
-  y: 429,
-  w: 510,
-  h: 515,
+  x: 306,
+  y: 388,
+  w: 506,
+  h: 568,
   shadeStartY: 640,
 });
 
 const GOLD_BOX = Object.freeze({
   x: 565,
-  y: 822,
+  y: 777,
   w: 360,
   h: 50,
   cx: 745,
-  cy: 848,
+  cy: 803,
   padX: 16,
 });
 

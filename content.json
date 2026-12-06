@@ -663,7 +663,7 @@
       { "titre": "Affiche officielle HD", "format": "JPG · 1472 × 1472 px", "poids": "839 Ko", "href": "assets/affiches/FULL.jpg", "thumb": "assets/webp/full-800.webp" },
       { "titre": "Affiche Billetterie ouverte", "format": "JPG · 1080 × 1080 px", "poids": "533 Ko", "href": "assets/affiches/BILLETERIE_OUVERTE_.jpg", "thumb": "assets/webp/billetterie-600.webp" },
       { "titre": "Visuel Appel aux partenaires et sponsoring", "format": "JPG · 1080 × 1080 px", "poids": "516 Ko", "href": "assets/affiches/CALL_SPONSORS_&_PATNERS.jpg", "thumb": "assets/webp/call-sponsors-600.webp" },
-      { "titre": "Affiche modèle «\u00A0J’y serai\u00A0»", "format": "JPG · 1080 × 1080 px", "poids": "389 Ko", "href": "assets/affiches/J_Y_SERAI.jpg", "thumb": "assets/webp/j-y-serai-600.webp" }
+      { "titre": "Affiche modèle «\u00A0J’y serai\u00A0»", "format": "JPG · 1080 × 1080 px", "poids": "136 Ko", "href": "assets/affiches/J_Y_SERAI.jpg", "thumb": "assets/webp/j-y-serai-600.webp" }
     ],
     "aVenir": [
       { "titre": "Affiche sans texte pour relais", "format": "PNG / JPG", "statut": "a_venir" },
